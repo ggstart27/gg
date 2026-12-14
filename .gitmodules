@@ -46,3 +46,7 @@
 	path = tools/youtube-research-skills
 	url = https://github.com/TubeLabHQ/youtube-research-skills
 	shallow = true
+[submodule "tools/roblox-studio-agent-plugin"]
+	path = tools/roblox-studio-agent-plugin
+	url = https://github.com/Roblox/roblox-studio-agent-plugin
+	shallow = true

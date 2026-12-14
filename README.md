@@ -5,7 +5,9 @@
 
 - **topic2video** (`topic2video/`) — из одной темы готовый MP4 со сценарием, озвучкой,
   субтитрами, превью, названием, описанием и тегами;
-- **blocky** (`blocky/`) — блочные 3D-истории «В моём мире…» в стиле Roblox для Shorts.
+- **blocky** (`blocky/`) — блочные 3D-истории «В моём мире…» в стиле Roblox для Shorts
+  (рендерится без Roblox, прямо здесь);
+- **roblox** (`roblox/`) — те же истории в **настоящем Roblox Studio** через Roblox Studio MCP.
 
 ## Быстрый старт
 
@@ -57,6 +59,38 @@ python3 blocky/make_story.py blocky/stories/liars.json             # финал 
 шляпа, лицо `happy/sad/shock/angry/neutral`, действие `idle/walk/run/jump/wave/dance/sad/point/shock/fall/sit`,
 подпись над головой) и предметы (`coin`, `crate`, `car`, `sign`, `portal`).
 Длина каждой сцены подстраивается под озвучку автоматически. Рендер — около 10 минут на минуту видео.
+
+## Настоящий Roblox Studio — папка `roblox/`
+
+Та же история в JSON, но снимается в **настоящем Roblox**: R15-аватары (можно указать ник игрока —
+будет его аватар со всей одеждой), стандартные анимации Roblox (ходьба, бег, прыжок, волна, танец…),
+подписи над головами, свет Roblox, камера по кадрам, весь интерфейс Roblox скрыт.
+
+Roblox Studio работает только на вашем компьютере (Windows или Mac), поэтому это делается в
+Claude Code **на вашем компьютере**, не в облаке.
+
+### Один раз: подключить Claude к Roblox Studio
+1. Установите [Roblox Studio](https://create.roblox.com/docs/studio/setup), войдите и откройте плейс **Baseplate**.
+2. В Studio: **Assistant → … → Settings → MCP Servers** → включите **Enable Studio as MCP server**.
+3. В Claude Code (в папке этого репозитория): `/plugin` → найдите **Roblox Studio** → установите.
+   Проверка: `/mcp` показывает `plugin:roblox-studio:…` (для вашей ОС — «connected»).
+   Официальный плагин лежит и в `tools/roblox-studio-agent-plugin`.
+
+### Каждый ролик
+```
+/roblox-studio у каждого над головой видно, сколько раз он соврал
+```
+Claude напишет историю → `roblox/make_roblox.py` сделает скрипты и озвучку → Claude сам вставит
+скрипты в Studio и запустит Play → вы записываете окно (OBS, или **Esc → Record** в Roblox;
+для вертикали: **Test → Device** → телефон в портретной ориентации) → `roblox/finish.py` сам найдёт
+начало по зелёному кадру, сделает 9:16 и наложит озвучку с субтитрами.
+
+Вручную, без MCP:
+```bash
+python3 roblox/make_roblox.py blocky/stories/liars.json      # → output/roblox/<история>/
+# install.luau → вставить в Studio: View → Command Bar → Enter → Play (F5) → записать
+python3 roblox/finish.py запись.mp4 output/roblox/<история>
+```
 
 ### Как сделать качество выше
 
