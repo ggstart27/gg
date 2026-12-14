@@ -1,0 +1,9 @@
+{
+  "name": "blocky-story",
+  "private": true,
+  "type": "module",
+  "description": "Блочные 3D-истории «В моём мире…» для YouTube Shorts",
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

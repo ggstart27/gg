@@ -1,0 +1,73 @@
+{
+  "title": "В моём мире над головой видно, сколько раз ты соврал",
+  "hook": "В МОЁМ МИРЕ…",
+  "thumbnail_text": "СКОЛЬКО РАЗ ТЫ СОВРАЛ?",
+  "description": "В моём мире над головой у каждого висит число — сколько раз он соврал. У мамы — 3, у лучшего друга — 0… а у меня? Пишите в комментариях, нужна ли вторая часть!\n\n#shorts #вмоёммире #история",
+  "tags": ["в моём мире", "история", "shorts", "блочный мир", "анимация"],
+  "seed": 4,
+  "scenes": [
+    {"text": "В моём мире над головой у каждого видно, сколько раз он соврал.",
+     "setting": "town", "time": "day", "camera": "wide", "focus": 0,
+     "actors": [
+       {"shirt": "#e53935", "pants": "#1e3a8a", "hair": "#4e342e", "label": "?", "action": "walk", "x": -6, "z": 0, "dir": 90, "speed": 2.2},
+       {"shirt": "#43a047", "pants": "#263238", "label": "12", "action": "walk", "x": 6, "z": 4, "dir": -90, "speed": 1.5},
+       {"shirt": "#fb8c00", "pants": "#37474f", "hat": "#212121", "label": "47", "action": "idle", "x": 2, "z": -6, "dir": 20},
+       {"shirt": "#8e24aa", "pants": "#212121", "hair": "#000000", "label": "5", "action": "wave", "x": -2, "z": 6, "dir": 160}
+     ]},
+    {"text": "У продавца в ларьке тысяча триста. Я у него больше ничего не покупаю.",
+     "setting": "town", "time": "day", "camera": "push", "focus": 0,
+     "actors": [
+       {"shirt": "#6d4c41", "pants": "#212121", "hat": "#b71c1c", "face": "happy", "label": "1300", "labelColor": "#ff5252", "action": "wave", "x": 0, "z": 0, "dir": 0}
+     ],
+     "props": [{"type": "sign", "text": "СКИДКИ!", "x": 4, "z": -2}, {"type": "crate", "x": -3, "z": 1}]},
+    {"text": "У мамы — три. И все три раза она говорила, что не устала.",
+     "setting": "room", "time": "day", "camera": "closeup", "focus": 0,
+     "actors": [
+       {"shirt": "#ec407a", "pants": "#4a148c", "hair": "#5d4037", "face": "happy", "label": "3", "labelColor": "#69f0ae", "action": "idle", "x": 0, "z": 0, "dir": 0}
+     ]},
+    {"text": "А у моего лучшего друга Макса всегда был ноль. Поэтому я верил ему во всём.",
+     "setting": "park", "time": "day", "camera": "orbit", "focus": 1,
+     "actors": [
+       {"shirt": "#e53935", "pants": "#1e3a8a", "hair": "#4e342e", "label": "?", "action": "idle", "x": -2, "z": 0, "dir": 60},
+       {"shirt": "#1e88e5", "pants": "#263238", "hair": "#ffca28", "label": "0", "labelColor": "#69f0ae", "action": "wave", "x": 2, "z": 0, "dir": -60}
+     ]},
+    {"text": "Но сегодня утром я посмотрел на Макса и замер.",
+     "setting": "town", "time": "sunset", "camera": "push", "focus": 0,
+     "actors": [
+       {"shirt": "#e53935", "pants": "#1e3a8a", "hair": "#4e342e", "face": "shock", "label": "?", "action": "shock", "x": 0, "z": 0, "dir": 0}
+     ]},
+    {"text": "Над его головой горело число один.",
+     "setting": "town", "time": "sunset", "camera": "closeup", "focus": 0,
+     "actors": [
+       {"shirt": "#1e88e5", "pants": "#263238", "hair": "#ffca28", "face": "neutral", "label": "1", "labelColor": "#ff1744", "action": "idle", "x": 0, "z": 0, "dir": 0}
+     ]},
+    {"text": "Я спросил: Макс, ты мне что-то не сказал? Он ответил: нет, всё нормально.",
+     "setting": "park", "time": "sunset", "camera": "orbit", "focus": 1,
+     "actors": [
+       {"shirt": "#e53935", "pants": "#1e3a8a", "hair": "#4e342e", "face": "angry", "label": "?", "action": "point", "x": -2, "z": 0, "dir": 90},
+       {"shirt": "#1e88e5", "pants": "#263238", "hair": "#ffca28", "face": "sad", "label": "1", "labelColor": "#ff1744", "action": "sad", "x": 2, "z": 0, "dir": -90}
+     ]},
+    {"text": "И в ту же секунду число сменилось на два.",
+     "setting": "park", "time": "sunset", "camera": "closeup", "focus": 0,
+     "actors": [
+       {"shirt": "#1e88e5", "pants": "#263238", "hair": "#ffca28", "face": "sad", "label": "2", "labelColor": "#ff1744", "action": "sad", "x": 0, "z": 0, "dir": 0}
+     ]},
+    {"text": "Он убежал. А вечером я нашёл под дверью записку: проверь своё число.",
+     "setting": "town", "time": "night", "camera": "follow", "focus": 0,
+     "actors": [
+       {"shirt": "#1e88e5", "pants": "#263238", "hair": "#ffca28", "label": "2", "labelColor": "#ff1744", "action": "run", "x": 0, "z": 0, "dir": 100}
+     ],
+     "props": [{"type": "sign", "text": "ПРОВЕРЬ СВОЁ ЧИСЛО", "x": -6, "z": -4, "color": "#fff3e0"}]},
+    {"text": "Я подошёл к зеркалу. Над моей головой было число, которого я не ожидал.",
+     "setting": "room", "time": "night", "camera": "push", "focus": 0,
+     "actors": [
+       {"shirt": "#e53935", "pants": "#1e3a8a", "hair": "#4e342e", "face": "shock", "label": "999", "labelColor": "#ff1744", "action": "shock", "x": 0, "z": 0, "dir": 0}
+     ]},
+    {"text": "Хотите узнать, почему? Пишите в комментариях — часть два!",
+     "setting": "town", "time": "night", "camera": "orbit", "focus": 0,
+     "actors": [
+       {"shirt": "#e53935", "pants": "#1e3a8a", "hair": "#4e342e", "face": "neutral", "label": "999", "labelColor": "#ff1744", "action": "idle", "x": 0, "z": 0, "dir": 0}
+     ],
+     "props": [{"type": "portal", "x": 0, "z": -8, "color": "#ff1744"}]}
+  ]
+}

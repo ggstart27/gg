@@ -15,6 +15,12 @@ else
   echo "    (stickman-video-director пропущен; полная установка: scripts/setup.sh --all)"
 fi
 
+echo "==> 3D-движок блочных историй (three.js)"
+(cd blocky && npm install --no-audit --no-fund)
+if ! (cd blocky && node -e "require('playwright')" 2>/dev/null); then
+  (cd blocky && npm install --no-save --no-audit --no-fund playwright && npx playwright install chromium)
+fi
+
 echo "==> Python-зависимости topic2video"
 python3 -m pip install -r topic2video/requirements.txt
 
