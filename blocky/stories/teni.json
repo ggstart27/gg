@@ -1,0 +1,277 @@
+{
+ "title": "В этом городе тени уходят в 13 лет… кроме моей",
+ "hook": "В ЭТОМ ГОРОДЕ…",
+ "voice": "ru-RU-DmitryNeural",
+ "seed": 3,
+ "scenes": [
+  {
+   "setting": "town",
+   "time": "sunset",
+   "camera": "wide",
+   "focus": 0,
+   "actors": [
+    {
+     "shirt": "#e53935",
+     "pants": "#1e3a8a",
+     "hair": "#4e342e",
+     "action": "walk",
+     "x": -5,
+     "z": 1,
+     "dir": 90,
+     "speed": 1.6
+    },
+    {
+     "shirt": "#43a047",
+     "pants": "#263238",
+     "action": "walk",
+     "x": 5,
+     "z": 3,
+     "dir": -90,
+     "speed": 1.2
+    },
+    {
+     "shirt": "#8e24aa",
+     "pants": "#212121",
+     "hair": "#000000",
+     "action": "idle",
+     "x": 1,
+     "z": -5,
+     "dir": 20
+    }
+   ],
+   "text": "В этом городе в тринадцать лет твоя тень уходит от тебя."
+  },
+  {
+   "setting": "park",
+   "time": "sunset",
+   "camera": "closeup",
+   "focus": 1,
+   "actors": [
+    {
+     "shirt": "#ec407a",
+     "pants": "#4a148c",
+     "hair": "#5d4037",
+     "face": "happy",
+     "action": "idle",
+     "x": -2,
+     "z": 0,
+     "dir": 30
+    },
+    {
+     "shirt": "#111111",
+     "pants": "#111111",
+     "skin": "#1a1a1a",
+     "face": "neutral",
+     "action": "wave",
+     "x": 2,
+     "z": 0,
+     "dir": -30
+    }
+   ],
+   "text": "Она прощается, машет рукой…"
+  },
+  {
+   "setting": "park",
+   "time": "sunset",
+   "camera": "top",
+   "focus": 0,
+   "actors": [
+    {
+     "shirt": "#111111",
+     "pants": "#111111",
+     "skin": "#1a1a1a",
+     "action": "walk",
+     "x": -4,
+     "z": 0,
+     "dir": 90,
+     "speed": 1.5
+    },
+    {
+     "shirt": "#111111",
+     "pants": "#111111",
+     "skin": "#1a1a1a",
+     "action": "walk",
+     "x": -6,
+     "z": 2.5,
+     "dir": 90,
+     "speed": 1.5
+    },
+    {
+     "shirt": "#111111",
+     "pants": "#111111",
+     "skin": "#1a1a1a",
+     "action": "walk",
+     "x": -8,
+     "z": -2.5,
+     "dir": 90,
+     "speed": 1.5
+    }
+   ],
+   "text": "…и уходит жить за реку.",
+   "props": [
+    {
+     "type": "river",
+     "x": 13,
+     "width": 7
+    }
+   ]
+  },
+  {
+   "setting": "room",
+   "time": "day",
+   "camera": "push",
+   "focus": 0,
+   "actors": [
+    {
+     "shirt": "#e53935",
+     "pants": "#1e3a8a",
+     "hair": "#4e342e",
+     "face": "happy",
+     "action": "jump",
+     "x": 0,
+     "z": 0,
+     "dir": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "13",
+     "x": 3.5,
+     "z": -2.5,
+     "color": "#fff3e0"
+    }
+   ],
+   "text": "А мне вчера исполнилось тринадцать."
+  },
+  {
+   "setting": "room",
+   "time": "day",
+   "camera": "closeup",
+   "focus": 1,
+   "actors": [
+    {
+     "shirt": "#e53935",
+     "pants": "#1e3a8a",
+     "hair": "#4e342e",
+     "face": "shock",
+     "action": "shock",
+     "x": -1.5,
+     "z": 0,
+     "dir": 40
+    },
+    {
+     "shirt": "#111111",
+     "pants": "#111111",
+     "skin": "#1a1a1a",
+     "face": "neutral",
+     "action": "sit",
+     "x": 1.5,
+     "z": 0,
+     "dir": -40
+    }
+   ],
+   "text": "Я проснулся… а она всё ещё здесь."
+  },
+  {
+   "setting": "town",
+   "time": "day",
+   "camera": "orbit",
+   "focus": 1,
+   "actors": [
+    {
+     "shirt": "#e53935",
+     "pants": "#1e3a8a",
+     "hair": "#4e342e",
+     "face": "sad",
+     "action": "sad",
+     "x": -2.5,
+     "z": 0,
+     "dir": 60
+    },
+    {
+     "shirt": "#1e88e5",
+     "pants": "#263238",
+     "hair": "#ffca28",
+     "face": "happy",
+     "action": "point",
+     "x": 2.5,
+     "z": 0,
+     "dir": -60
+    },
+    {
+     "shirt": "#111111",
+     "pants": "#111111",
+     "skin": "#1a1a1a",
+     "face": "neutral",
+     "action": "idle",
+     "x": -4.5,
+     "z": -1.5,
+     "dir": 60
+    }
+   ],
+   "text": "«Твоя бракованная», — сказал Макс."
+  },
+  {
+   "setting": "city",
+   "time": "night",
+   "camera": "low",
+   "focus": 0,
+   "actors": [
+    {
+     "shirt": "#e53935",
+     "pants": "#1e3a8a",
+     "hair": "#4e342e",
+     "face": "shock",
+     "action": "idle",
+     "x": 0,
+     "z": 0,
+     "dir": 0
+    },
+    {
+     "shirt": "#111111",
+     "pants": "#111111",
+     "skin": "#1a1a1a",
+     "face": "neutral",
+     "action": "idle",
+     "x": 2,
+     "z": -0.5,
+     "dir": 0
+    }
+   ],
+   "text": "А ночью в городе погас весь свет.",
+   "lights": "off"
+  },
+  {
+   "setting": "town",
+   "time": "night",
+   "camera": "follow",
+   "focus": 0,
+   "actors": [
+    {
+     "shirt": "#e53935",
+     "pants": "#1e3a8a",
+     "hair": "#4e342e",
+     "action": "run",
+     "x": 0,
+     "z": 0,
+     "dir": 100,
+     "speed": 3
+    },
+    {
+     "shirt": "#111111",
+     "pants": "#111111",
+     "skin": "#1a1a1a",
+     "action": "run",
+     "x": -3,
+     "z": 0.6,
+     "dir": 100,
+     "speed": 3
+    }
+   ],
+   "text": "Мы с тенью вошли в туман вместе.",
+   "fog": true,
+   "lights": "off"
+  }
+ ]
+}

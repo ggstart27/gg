@@ -86,7 +86,7 @@ local function cameraFor(sc, t, feet)
 		pos = tgt + Vector3.new(-10 + p * 8, 9, 20)
 		tgt = Vector3.new(tgt.X, feet.Y + 2.5, tgt.Z)
 	elseif mode == "push" then
-		local d = 22 - smooth(p) * 12
+		local d = 17 - smooth(p) * 8 -- с 22 камера начинала снаружи комнаты (в кадре край потолка)
 		pos = tgt + Vector3.new(0, 2 + d * 0.15, d)
 	elseif mode == "closeup" then
 		pos = tgt + Vector3.new(math.sin(p * 0.6) * 1.5, 1.6, 11 - p * 1.5)
@@ -94,7 +94,7 @@ local function cameraFor(sc, t, feet)
 	elseif mode == "follow" then
 		pos = tgt + Vector3.new(6, 5, 14)
 	elseif mode == "top" then
-		pos = tgt + Vector3.new(0.01, 40 - p * 8, 6)
+		pos = tgt + Vector3.new(0.01, 26 - p * 6, 5) -- с 40 студов актёры были точками
 	elseif mode == "low" then
 		pos = tgt + Vector3.new(-4 + p * 8, -2.4, 9)
 		tgt += Vector3.new(0, 2, 0)
