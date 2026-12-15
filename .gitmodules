@@ -1,0 +1,52 @@
+[submodule "tools/MoneyPrinterTurbo"]
+	path = tools/MoneyPrinterTurbo
+	url = https://github.com/harry0703/MoneyPrinterTurbo
+	shallow = true
+[submodule "tools/ShortGPT"]
+	path = tools/ShortGPT
+	url = https://github.com/RayVentura/ShortGPT
+	shallow = true
+[submodule "tools/MoneyPrinterV2"]
+	path = tools/MoneyPrinterV2
+	url = https://github.com/FujiwaraChoki/MoneyPrinterV2
+	shallow = true
+[submodule "tools/AI-Video-Factory"]
+	path = tools/AI-Video-Factory
+	url = https://github.com/ersinkoc/AI-Video-Factory
+	shallow = true
+[submodule "tools/vox-explainer-skill"]
+	path = tools/vox-explainer-skill
+	url = https://github.com/CK42BB/vox-explainer-skill
+	shallow = true
+[submodule "tools/topic-to-video"]
+	path = tools/topic-to-video
+	url = https://github.com/addsumtech/topic-to-video
+	shallow = true
+[submodule "tools/stickman-video-director"]
+	path = tools/stickman-video-director
+	url = https://github.com/doorlessai/stickman-video-director
+	shallow = true
+[submodule "tools/explainer-video"]
+	path = tools/explainer-video
+	url = https://github.com/doorlessai/explainer-video
+	shallow = true
+[submodule "tools/claude-youtube"]
+	path = tools/claude-youtube
+	url = https://github.com/AgriciDaniel/claude-youtube
+	shallow = true
+[submodule "tools/remotion-superpowers"]
+	path = tools/remotion-superpowers
+	url = https://github.com/DojoCodingLabs/remotion-superpowers
+	shallow = true
+[submodule "tools/AI-Youtube-Shorts-Generator"]
+	path = tools/AI-Youtube-Shorts-Generator
+	url = https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator
+	shallow = true
+[submodule "tools/youtube-research-skills"]
+	path = tools/youtube-research-skills
+	url = https://github.com/TubeLabHQ/youtube-research-skills
+	shallow = true
+[submodule "tools/roblox-studio-agent-plugin"]
+	path = tools/roblox-studio-agent-plugin
+	url = https://github.com/Roblox/roblox-studio-agent-plugin
+	shallow = true
