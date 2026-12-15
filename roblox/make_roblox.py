@@ -46,7 +46,11 @@ def install_snippet(server_src: str, client_src: str) -> str:
 -- (или Claude выполнит это через Roblox Studio MCP: execute_luau / run_code).
 local SSS = game:GetService("ServerScriptService")
 local SPS = game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts")
-for _, old in ipairs({{SSS:FindFirstChild("StoryServer"), SPS:FindFirstChild("StoryCamera")}}) do old:Destroy() end
+workspace.StreamingEnabled = false -- сцены в 600 studs друг от друга, персонажа нет: стриминг скрыл бы их от клиента
+for _, pair in ipairs({{{{SSS, "StoryServer"}}, {{SPS, "StoryCamera"}}}}) do
+	local old = pair[1]:FindFirstChild(pair[2])
+	if old then old:Destroy() end
+end
 local s = Instance.new("Script")
 s.Name = "StoryServer"
 s.Source = {long_string(server_src)}

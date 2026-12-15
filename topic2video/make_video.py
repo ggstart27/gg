@@ -163,7 +163,15 @@ def script_from_template(topic: str, lang: str) -> Script:
 # ---------------------------------------------------------------- 2. озвучка
 async def _edge_tts(text: str, voice: str, out: Path, rate: str) -> None:
     import edge_tts
-    await edge_tts.Communicate(text, voice, rate=rate).save(str(out))
+    last = None
+    for attempt in range(5):  # сервис Edge периодически рвёт соединение
+        try:
+            await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate).save(str(out)), 45)
+            return
+        except Exception as exc:
+            last = exc
+            await asyncio.sleep(2 + attempt * 2)
+    raise last
 
 
 _EDGE_OK = True

@@ -28,6 +28,12 @@ local ANIM = {
 }
 local EMOJI = { shock = "😱", sad = "😢", angry = "😡", love = "😍", think = "🤔", happy = nil, neutral = nil }
 
+-- актёры не сталкиваются друг с другом (но стоят на земле)
+local PhysicsService = game:GetService("PhysicsService")
+local ACTOR_GROUP = "StoryActors"
+pcall(function() PhysicsService:RegisterCollisionGroup(ACTOR_GROUP) end)
+PhysicsService:CollisionGroupSetCollidable(ACTOR_GROUP, ACTOR_GROUP, false)
+
 local SPACING = 600 -- сцены стоят рядом, каждая на своём «острове»
 local root = workspace:FindFirstChild("StoryScenes")
 if root then root:Destroy() end
@@ -62,9 +68,16 @@ local function rng(seed)
 	return Random.new(seed)
 end
 
+-- окна: "lit" — ночью горят, "off" — ночь без света (lights:"off" в сцене), "day" — стекло
+local function windowLook(win)
+	if win == "lit" then return rgb("#ffd75e"), Enum.Material.Neon end
+	if win == "off" then return rgb("#1a1f2e"), Enum.Material.SmoothPlastic end
+	return rgb("#bfe3ff"), Enum.Material.Glass
+end
+
 local HOUSE_COLORS = { "#e74c3c", "#3498db", "#f1c40f", "#9b59b6", "#1abc9c", "#e67e22", "#ecf0f1", "#95a5a6" }
 
-local function house(parent, r, origin, x, z, facing, night)
+local function house(parent, r, origin, x, z, facing, win)
 	local w, h, d = 8 + r:NextInteger(0, 4), 6 + r:NextInteger(0, 4), 8
 	local c = origin + Vector3.new(x, 0, z)
 	part(parent, Vector3.new(w, h, d), c + Vector3.new(0, h / 2, 0), rgb(HOUSE_COLORS[r:NextInteger(1, #HOUSE_COLORS)]))
@@ -73,12 +86,11 @@ local function house(parent, r, origin, x, z, facing, night)
 	local front = facing * (d / 2 + 0.1)
 	part(parent, Vector3.new(1.8, 3.2, 0.3), c + Vector3.new(0, 1.6, front), rgb("#6d4c41"))
 	for _, wx in ipairs({ -w / 2 + 1.8, w / 2 - 1.8 }) do
-		part(parent, Vector3.new(1.6, 1.6, 0.3), c + Vector3.new(wx, h * 0.55, front),
-			night and rgb("#ffd75e") or rgb("#bfe3ff"), night and Enum.Material.Neon or Enum.Material.Glass)
+		part(parent, Vector3.new(1.6, 1.6, 0.3), c + Vector3.new(wx, h * 0.55, front), windowLook(win))
 	end
 end
 
-local function tower(parent, r, origin, x, z, facing, night)
+local function tower(parent, r, origin, x, z, facing, win)
 	local w, h, d = 9 + r:NextNumber() * 5, 18 + r:NextNumber() * 26, 9 + r:NextNumber() * 5
 	local c = origin + Vector3.new(x, 0, z)
 	local greys = { "#607d8b", "#78909c", "#455a64", "#8d6e63", "#546e7a" }
@@ -88,8 +100,7 @@ local function tower(parent, r, origin, x, z, facing, night)
 		local xx = -w / 2 + 1.6
 		while xx < w / 2 - 1 do
 			if r:NextNumber() > 0.25 then
-				part(parent, Vector3.new(1.2, 1.6, 0.2), c + Vector3.new(xx, yy, facing * (d / 2 + 0.1)),
-					night and rgb("#ffd75e") or rgb("#bfe3ff"), night and Enum.Material.Neon or Enum.Material.Glass)
+				part(parent, Vector3.new(1.2, 1.6, 0.2), c + Vector3.new(xx, yy, facing * (d / 2 + 0.1)), windowLook(win))
 			end
 			xx += 2.4
 		end
@@ -127,6 +138,8 @@ local function buildSet(folder, sc, origin, seed)
 	local r = rng(seed)
 	local setting = sc.setting or "town"
 	local night = sc.time == "night"
+	local dark = sc.lights == "off" -- «погас свет»: окна и лампы не горят
+	local win = night and (dark and "off" or "lit") or "day"
 	local groundColor = setting == "city" and "#7f8c8d" or (setting == "room" and "#b08968" or "#4caf50")
 	part(folder, Vector3.new(400, 2, 400), origin + Vector3.new(0, -1, 0), rgb(groundColor),
 		setting == "room" and Enum.Material.WoodPlanks or (setting == "city" and Enum.Material.Concrete or Enum.Material.Grass))
@@ -140,11 +153,14 @@ local function buildSet(folder, sc, origin, seed)
 		part(folder, Vector3.new(6, 3, 3), origin + Vector3.new(-10, 1.5, -10), rgb("#8d6e63"), Enum.Material.Wood)
 		part(folder, Vector3.new(4, 5, 0.3), origin + Vector3.new(8, 7, -13.4),
 			night and rgb("#1b2546") or rgb("#90caf9"), Enum.Material.Glass)
-		local lamp = part(folder, Vector3.new(2, 0.4, 2), origin + Vector3.new(0, 14, 0), rgb("#fff3c4"), Enum.Material.Neon)
-		local light = Instance.new("PointLight")
-		light.Range = 40
-		light.Brightness = night and 1.5 or 0.6
-		light.Parent = lamp
+		local lamp = part(folder, Vector3.new(2, 0.4, 2), origin + Vector3.new(0, 14, 0),
+			dark and rgb("#5a5a5a") or rgb("#fff3c4"), dark and Enum.Material.SmoothPlastic or Enum.Material.Neon)
+		if not dark then
+			local light = Instance.new("PointLight")
+			light.Range = 40
+			light.Brightness = night and 1.5 or 0.6
+			light.Parent = lamp
+		end
 		return
 	end
 	if setting ~= "park" then
@@ -157,14 +173,14 @@ local function buildSet(folder, sc, origin, seed)
 	end
 	if setting == "town" then
 		for i = -5, 5 do
-			house(folder, r, origin, i * 15 + r:NextNumber() * 3, -32 - r:NextNumber() * 4, 1, night)
+			house(folder, r, origin, i * 15 + r:NextNumber() * 3, -32 - r:NextNumber() * 4, 1, win)
 			if r:NextNumber() > 0.4 then tree(folder, r, origin, i * 15 + 7, -22) end
-			if r:NextNumber() > 0.35 then house(folder, r, origin, i * 16 + r:NextNumber() * 4, 26 + r:NextNumber() * 6, -1, night) end
+			if r:NextNumber() > 0.35 then house(folder, r, origin, i * 16 + r:NextNumber() * 4, 26 + r:NextNumber() * 6, -1, win) end
 		end
 	elseif setting == "city" then
 		for i = -7, 7 do
-			tower(folder, r, origin, i * 15, -34 - r:NextNumber() * 8, 1, night)
-			if r:NextNumber() > 0.3 then tower(folder, r, origin, i * 15 + 6, 30 + r:NextNumber() * 10, -1, night) end
+			tower(folder, r, origin, i * 15, -34 - r:NextNumber() * 8, 1, win)
+			if r:NextNumber() > 0.3 then tower(folder, r, origin, i * 15 + 6, 30 + r:NextNumber() * 10, -1, win) end
 		end
 	elseif setting == "park" then
 		for _ = 1, 40 do
@@ -197,6 +213,13 @@ local function buildProp(folder, p, origin)
 		part(folder, Vector3.new(0.4, 4, 0.4), c + Vector3.new(0, 2, 0), rgb("#6d4c41"), Enum.Material.Wood)
 		local board = part(folder, Vector3.new(5, 2.5, 0.3), c + Vector3.new(0, 4.6, 0), rgb("#5d4037"), Enum.Material.Wood)
 		textSurface(board, Enum.NormalId.Back, p.text or "", rgb(p.color, "#fff8e1"))
+	elseif t == "river" then
+		-- река поперёк кадра (вдоль оси Z) с полосой x = p.x, ширина p.width
+		local w = p.width or 8
+		local water = part(folder, Vector3.new(w, 0.3, 400), Vector3.new(c.X, 0.05, origin.Z), rgb(p.color, "#2f7fd8"), Enum.Material.Glass)
+		water.Transparency = 0.15
+		water.CanCollide = false
+		part(folder, Vector3.new(w + 1.5, 0.1, 400), Vector3.new(c.X, 0.02, origin.Z), rgb("#c2a46d"), Enum.Material.Sand)
 	elseif t == "portal" then
 		local col = rgb(p.color, "#b388ff")
 		for k = 0, 15 do
@@ -276,6 +299,14 @@ local function spawnActor(folder, a, origin, index)
 	model.Name = "Actor" .. index
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	-- без этого актёры спотыкаются друг о друга и падают (FallingDown/Ragdoll), а тень «залезает» на героя (Climbing)
+	for _, st in ipairs({ Enum.HumanoidStateType.FallingDown, Enum.HumanoidStateType.Ragdoll,
+		Enum.HumanoidStateType.Climbing, Enum.HumanoidStateType.Swimming }) do
+		hum:SetStateEnabled(st, false)
+	end
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") then d.CollisionGroup = ACTOR_GROUP end
+	end
 	local head = model:FindFirstChild("Head")
 	if not a.userId and not a.username then
 		-- блочные причёска и шляпа, если не заданы ассеты из каталога
@@ -295,12 +326,21 @@ local function spawnActor(folder, a, origin, index)
 	if emoji then
 		billboard(head, emoji, Color3.new(1, 1, 1), 0.2, 0.55).StudsOffset = Vector3.new(1.6, 0.6, 0)
 	end
+	-- тень/силуэт (почти чёрный актёр) теряется на тёмном фоне: тонкий светлый контур
+	local function lum(hex) local c = rgb(hex, "#888888") return 0.3 * c.R + 0.59 * c.G + 0.11 * c.B end
+	if a.outline ~= false and lum(a.skin or "#f5cd30") < 0.15 and lum(a.shirt) < 0.15 then
+		local hl = Instance.new("Highlight")
+		hl.FillTransparency = 1
+		hl.OutlineColor = rgb(a.outlineColor, "#9fb4ff")
+		hl.OutlineTransparency = 0.35
+		hl.DepthMode = Enum.HighlightDepthMode.Occluded
+		hl.Parent = model
+	end
 	local dir = math.rad(a.dir or 0)
 	local pos = origin + Vector3.new(a.x or 0, hum.HipHeight + model.HumanoidRootPart.Size.Y / 2, a.z or 0)
 	model:PivotTo(CFrame.lookAt(pos, pos + Vector3.new(math.sin(dir), 0, math.cos(dir))))
 	model.HumanoidRootPart.Anchored = true
 	model.Parent = folder
-	pcall(function() model.HumanoidRootPart:SetNetworkOwner(nil) end)
 	return model
 end
 
@@ -322,12 +362,14 @@ local function play(model, a, duration)
 		local speed = a.speed or (action == "run" and 18 or 9)
 		if speed < 6 then speed = speed * 3 end -- скорость из blocky-историй (3D-движок) → студы/с
 		rootPart.Anchored = false
+		pcall(function() rootPart:SetNetworkOwner(nil) end) -- у закреплённой детали вызов падает, поэтому после Anchored = false
 		hum.WalkSpeed = speed
 		local dirv = rootPart.CFrame.LookVector
 		hum:MoveTo(rootPart.Position + dirv * speed * duration)
 		track(action, true, speed / (action == "run" and 16 or 10))
 	elseif action == "jump" then
 		rootPart.Anchored = false
+		pcall(function() rootPart:SetNetworkOwner(nil) end)
 		track("jump", true)
 		task.spawn(function()
 			local t0 = os.clock()
@@ -355,9 +397,13 @@ end
 -- -------------------------------------------------------------- освещение
 local SKY = {
 	day = { clock = 14, ambient = Color3.fromRGB(140, 140, 140), bright = 2.2 },
-	sunset = { clock = 17.9, ambient = Color3.fromRGB(150, 110, 90), bright = 1.6 },
+	sunset = { clock = 17.6, ambient = Color3.fromRGB(150, 110, 90), bright = 1.8, tint = Color3.fromRGB(255, 214, 178) },
 	night = { clock = 0, ambient = Color3.fromRGB(70, 80, 120), bright = 0.6 },
 }
+-- тёплый/холодный оттенок кадра под время суток (в Roblox закат по одному ClockTime выходит синим)
+local grade = Lighting:FindFirstChild("StoryGrade") or Instance.new("ColorCorrectionEffect")
+grade.Name = "StoryGrade"
+grade.Parent = Lighting
 if not Lighting:FindFirstChildOfClass("BloomEffect") then
 	local b = Instance.new("BloomEffect")
 	b.Intensity = 0.4
@@ -365,12 +411,29 @@ if not Lighting:FindFirstChildOfClass("BloomEffect") then
 	b.Threshold = 0.9
 	b.Parent = Lighting
 end
-local function setTime(name)
-	local s = SKY[name] or SKY.day
+-- туман сцены ("fog": true) — через Atmosphere: при ней старые Lighting.Fog* не работают
+local atmo = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+atmo.Parent = Lighting
+local ATMO = { density = atmo.Density, haze = atmo.Haze, color = atmo.Color, decay = atmo.Decay }
+local function setScene(sc)
+	local s = SKY[sc.time] or SKY.day
 	Lighting.ClockTime = s.clock
-	Lighting.Ambient = s.ambient
-	Lighting.OutdoorAmbient = s.ambient
+	local amb = s.ambient
+	if sc.setting == "room" and sc.time ~= "night" then amb = Color3.fromRGB(175, 150, 120) end -- под крышей солнца нет: без тёплого света пол серый
+	if sc.lights == "off" then amb = amb:Lerp(Color3.new(0, 0, 0), 0.35) end
+	Lighting.Ambient = amb
+	Lighting.OutdoorAmbient = amb
 	Lighting.Brightness = s.bright
+	grade.TintColor = s.tint or Color3.new(1, 1, 1)
+	grade.Saturation = sc.time == "sunset" and 0.15 or 0
+	if sc.fog then
+		atmo.Density = 0.72
+		atmo.Haze = 3
+		atmo.Color = sc.time == "night" and Color3.fromRGB(70, 78, 100) or Color3.fromRGB(200, 205, 215)
+		atmo.Decay = atmo.Color
+	else
+		atmo.Density, atmo.Haze, atmo.Color, atmo.Decay = ATMO.density, ATMO.haze, ATMO.color, ATMO.decay
+	end
 end
 
 -- -------------------------------------------------------------- сборка и таймлайн
@@ -392,6 +455,11 @@ for i, sc in ipairs(STORY.scenes) do
 	end
 	scenes[i] = { sc = sc, models = models }
 end
+-- стандартные Baseplate/SpawnLocation шаблона лежат на той же высоте, что и земля сцен (мерцание, сетка в кадре)
+for _, name in ipairs({ "Baseplate", "SpawnLocation" }) do
+	local p = workspace:FindFirstChild(name)
+	if p then p.Parent = nil end -- только в этом запуске Play, в файле места они остаются
+end
 print(("[Story] собрано сцен: %d. Ждём игрока…"):format(#scenes))
 
 local spinning = {}
@@ -408,7 +476,7 @@ local function startStory()
 	workspace:SetAttribute("StoryShot", 0)
 	task.wait(STORY.leadIn or 3) -- зелёный экран: метка синхронизации для записи
 	for i, s in ipairs(scenes) do
-		setTime(s.sc.time)
+		setScene(s.sc)
 		for k, m in ipairs(s.models) do play(m, s.sc.actors[k], s.sc.duration) end
 		workspace:SetAttribute("StoryShot", i)
 		task.wait(s.sc.duration)
