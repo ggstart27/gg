@@ -8,7 +8,7 @@ fs.writeFileSync(`${dir}/index.html`, `<!doctype html><meta charset=utf8><body><
 const open = async () => { const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), p = await b.newPage(); p.on("pageerror", (e) => console.error("JS:", e.message)); await p.goto(`file://${dir}/index.html`); await p.evaluate(([x, y]) => window.init(x, y), [proj, tl]); return [b, p]; };
 const t0 = Date.now(), stills = opt("--stills");
 if (stills) {
-  const [b, p] = await open(), T = stills === "auto" ? (await p.evaluate(() => window.shotTimes)).map(([s, e]) => s + (e - s) * 0.6) : stills.split(",").map(Number);
+  const [b, p] = await open(), T = stills === "auto" ? (await p.evaluate(() => window.shotTimes)).map(([s, e]) => s + (e - s) * 0.6) : stills[0] === "#" ? await p.evaluate((l) => l.map((i) => window.shotTimes[i]), stills.slice(1).split(",").map(Number)).then((l) => l.map(([s, e]) => s + (e - s) * 0.6)) : stills.split(",").map(Number); // #3,7 = середина кадров 3 и 7
   fs.rmSync(`${dir}/stills`, { recursive: true, force: true }); fs.mkdirSync(`${dir}/stills`);
   for (const [i, t] of T.entries()) fs.writeFileSync(`${dir}/stills/${String(i).padStart(3, "0")}.jpg`, Buffer.from(await p.evaluate((t) => window.frame(t), t), "base64"));
   await b.close(); console.log(`${T.length} кадров, ${((Date.now() - t0) / T.length / 1000).toFixed(2)} с/кадр`);

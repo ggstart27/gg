@@ -38,6 +38,8 @@ def fx(n):
     if n == "creak":                                                   # петля: рывки трения через резонансы дерева
         x = T(1.25); f = 34 + 26 * np.sin(np.pi * x / 1.25) + 7 * np.sin(2 * np.pi * 2.3 * x); ph = np.cumsum(f) / SR; y = np.where(np.diff(np.floor(ph), prepend=0) > 0, 1., 0.) * R.uniform(.5, 1, len(x)); return sum(bp(y, a * .94, a * 1.06) * g for a, g in ((560, 14), (930, 12), (1480, 9), (2300, 5))) * np.sin(np.pi * x / 1.25) ** .7 * 1.3
     if n == "sting": x = T(2.4); return sum(np.sin(2 * np.pi * hz(m) * c * x + .02 * np.sin(2 * np.pi * 6 * x)) for m in (62, 63, 68, 74, 75) for c in (.996, 1.004)) * np.minimum(1, x / .02) * np.exp(-x / .9) * .11 + osc(34 + 60 * np.exp(-x * 9)) * dec(x, .8) * 1.3
+    if n == "hiss": x = T(1.6); e = np.minimum(1, x / .08) * np.clip((1.6 - x) / 1.1, 0, 1); return noise(1.6, 2600, 9500) * e * .55 + noise(1.6, 300, 1400) * e * .35 * (.6 + .4 * np.sin(2 * np.pi * 23 * x))
+    if n == "zap": x = T(.75); b = (R.uniform(0, 1, 40) > .45).repeat(int(.75 * SR / 40) + 1)[:len(x)]; b = uniform_filter1d(b * 1., 200) * (x < .42); return (np.sign(np.sin(2 * np.pi * 100 * x)) * .25 + noise(.75, 1800, 8000) * .5) * b + osc(120 * np.exp(-x * 3) + 30) * (x > .42) * np.exp(-(x - .42) / .12) * .9
     raise SystemExit("неизвестный эффект " + n)
 def brass(m, d): x = T(d + .15); y = sum(np.sin(2 * np.pi * hz(m) * k * x + .3 * np.sin(2 * np.pi * 5 * x)) / k for k in range(1, 9)); return bp(y, 200, 4500) * np.minimum(1, x / .02) * np.clip((d + .15 - x) / .15, 0, 1) * .4
 wet = np.zeros(N + 8 * SR); dry = np.zeros(N + 8 * SR)
