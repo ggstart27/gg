@@ -13,14 +13,14 @@ if (stills) {
   for (const [i, t] of T.entries()) fs.writeFileSync(`${dir}/stills/${String(i).padStart(3, "0")}.jpg`, Buffer.from(await p.evaluate((t) => window.frame(t), t), "base64"));
   await b.close(); console.log(`${T.length} кадров, ${((Date.now() - t0) / T.length / 1000).toFixed(2)} с/кадр`);
 } else {
-  const N = Math.round(tl.total * fps), parts = [];
+  const N0 = Math.round(+opt("--from", 0) * fps), N = Math.round(Math.min(tl.total, +opt("--to", tl.total)) * fps) - N0, parts = [], res = a.includes("--from") ? "patch" : "video"; // --from/--to: перерендер куска
   await Promise.all([...Array(jobs).keys()].map(async (j) => {
-    const f0 = Math.floor((N * j) / jobs), f1 = Math.floor((N * (j + 1)) / jobs), out = `${dir}/part${j}.mp4`; parts[j] = `file '${out}'`;
+    const f0 = N0 + Math.floor((N * j) / jobs), f1 = N0 + Math.floor((N * (j + 1)) / jobs), out = `${dir}/${res}-part${j}.mp4`; parts[j] = `file '${out}'`;
     const [b, p] = await open(), ff = spawn("ffmpeg", ["-y", "-v", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", fps, "-i", "-", "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-threads", "1", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], { stdio: ["pipe", "inherit", "inherit"] });
     const done = new Promise((r, x) => ff.on("close", (c) => (c ? x(new Error("ffmpeg " + c)) : r())));
     for (let f = f0; f < f1; f++) { const d = Buffer.from(await p.evaluate((t) => window.frame(t), f / fps), "base64"); if (!ff.stdin.write(d)) await new Promise((r) => ff.stdin.once("drain", r)); if (j === 0 && (f - f0) % 100 === 0) console.log(`${Math.round((100 * (f - f0)) / (f1 - f0))}%`); }
     ff.stdin.end(); await done; await b.close();
   }));
-  fs.writeFileSync(`${dir}/parts.txt`, parts.join("\n")); execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", `${dir}/parts.txt`, "-c", "copy", `${dir}/video.mp4`]);
+  fs.writeFileSync(`${dir}/parts.txt`, parts.join("\n")); execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", `${dir}/parts.txt`, "-c", "copy", `${dir}/${res}.mp4`]);
   console.log(`видео: ${N} кадров за ${((Date.now() - t0) / 1000).toFixed(0)} с`);
 }
