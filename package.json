@@ -1,0 +1,10 @@
+{
+  "name": "shorts-studio",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/rubik": "^5.2.5",
+    "esbuild": "^0.25.0",
+    "three": "^0.170.0"
+  }
+}

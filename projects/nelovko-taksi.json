@@ -1,0 +1,63 @@
+{
+ "id": "nelovko-taksi", "template": "toon", "music": "quirky",
+ "title": "Помахал в ответ… а махали НЕ МНЕ 😭",
+ "voices": { "narrator": {"name":"denis","speed":0.96,"pitch":1.03}, "driver": {"name":"dmitri","speed":0.96,"pitch":0.94}, "gosha": {"name":"denis","speed":0.96,"pitch":1.08} },
+ "lines": [
+  {"say":"Ты идёшь по улице, и незнакомая девушка радостно машет тебе рукой.","shots":[
+    {"bg":"street","actors":[{"id":"gosha","x":540,"pose":"walk","face":"smile"}],"zoom":[1.05,1.15]},
+    {"w":4,"bg":"street","actors":[{"id":"girl","x":560,"pose":"wave","face":"laugh"}],"zoom":[1.2,1.3]}]},
+  {"say":"Ты машешь в ответ. Широко, от души!","sfx":[{"w":4,"n":"boing"}],"shots":[
+    {"bg":"street","actors":[{"id":"gosha","x":540,"pose":"waveBig","face":"laugh"}],"zoom":[1.15,1.35]}]},
+  {"say":"Но она махала не тебе.","sfx":[{"w":0,"n":"scratch"}],"gap":0.4,"hush":true,"shots":[
+    {"bg":"street","actors":[{"id":"gosha","x":250,"pose":"armUp","face":"shocked","s":0.86},{"id":"girl","x":620,"pose":"hug","face":"laugh","s":0.86},{"id":"friend","x":830,"pose":"hug","face":"laugh","flip":true,"s":0.86}],"zoom":[1,1.06]}]},
+  {"say":"Рука уже в воздухе. Просто опустить её нельзя, все поймут!","sfx":[{"w":3,"n":"ding"}],"shots":[
+    {"bg":"burst","actors":[{"id":"gosha","x":540,"pose":"armUp","face":"nervous"}],"zoom":[1.35,1.6],"note":{"t":"РУКА","x":300,"y":520,"w":0}},
+    {"w":4,"bg":"street","actors":[{"id":"gosha","x":540,"pose":"armUp","face":"nervous"}],"crowd":true,"zoom":[1.1,1.2]}]},
+  {"say":"И ты делаешь вид, что ловишь такси.","shots":[
+    {"bg":"street","actors":[{"id":"gosha","x":540,"pose":"armUp","face":"smug"}],"zoom":[1.3,1.4]}]},
+  {"say":"Проблема в том, что такси останавливается.","sfx":[{"w":4,"n":"brake"}],"gap":0.3,"shots":[
+    {"bg":"street","actors":[{"id":"gosha","x":230,"pose":"armUp","face":"shocked","s":0.8}],"taxi":{"from":1700,"to":690,"w":3},"zoom":[1,1.03]}]},
+  {"say":"Куда едем?","v":"driver","shots":[{"bg":"cabin","actors":[{"id":"driver","x":560,"y":1500,"pose":"wheel","face":"smile","talk":true}],"zoom":[1.25,1.32]}]},
+  {"say":"Сказать «никуда» стыдно. И ты говоришь первое, что приходит в голову.","shots":[
+    {"bg":"burst","actors":[{"id":"gosha","x":540,"pose":"think","face":"nervous"}],"zoom":[1.2,1.45]}]},
+  {"say":"В аэропорт!","v":"gosha","sfx":[{"w":1,"n":"fanfare"}],"gap":0.3,"shots":[{"bg":"burst","actors":[{"id":"gosha","x":540,"pose":"pointUp","face":"grin","talk":true}],"zoom":[1.5,1.6]}]},
+  {"say":"Ты живёшь в двух минутах отсюда. А до аэропорта целый час.","sfx":[{"w":5,"n":"pop"},{"w":10,"n":"boom"}],"shots":[
+    {"bg":"map","mapw":[5,9],"zoom":[1,1.05]}]},
+  {"say":"Водитель оказывается очень душевным.","shots":[{"bg":"highway","zoom":[1,1.08]}]},
+  {"say":"В отпуск летишь?","v":"driver","shots":[{"bg":"cabin","actors":[{"id":"driver","x":560,"y":1500,"pose":"wheel","face":"laugh","talk":true}],"zoom":[1.25,1.32]}]},
+  {"say":"Да. В Бразилию.","v":"gosha","gap":0.25,"shots":[{"bg":"back","actors":[{"id":"gosha","x":540,"y":1500,"pose":"sit","face":"nervous","talk":true}],"zoom":[1.25,1.35]}]},
+  {"say":"А где чемодан?","v":"driver","sfx":[{"w":2,"n":"scratch"}],"shots":[{"bg":"cabin","actors":[{"id":"driver","x":560,"y":1500,"pose":"wheel","face":"suspicious","talk":true}],"zoom":[1.4,1.5]}]},
+  {"say":"Я налегке.","v":"gosha","gap":0.35,"shots":[{"bg":"back","actors":[{"id":"gosha","x":540,"y":1500,"pose":"sit","face":"nervous","talk":true}],"zoom":[1.5,1.65]}]},
+  {"say":"Он высаживает тебя и ждёт, пока ты зайдёшь внутрь. Он машет. Ты машешь.","shots":[
+    {"bg":"terminal","actors":[{"id":"gosha","x":800,"pose":"walk","face":"nervous","s":0.8}],"taxi":{"from":330,"to":330,"w":0},"zoom":[1,1.04]},
+    {"w":9,"bg":"terminal","actors":[{"id":"driver","x":540,"pose":"waveBig","face":"laugh"}],"zoom":[1.25,1.3]},
+    {"w":11,"bg":"terminal","actors":[{"id":"gosha","x":540,"pose":"waveBig","face":"nervous"}],"zoom":[1.25,1.3]}]},
+  {"say":"И девушка на стойке регистрации решает, что ты машешь ей.","sfx":[{"w":5,"n":"boing"}],"shots":[
+    {"bg":"airport","actors":[{"id":"clerk","x":690,"y":1240,"pose":"wave","face":"laugh","s":0.9}],"front":[{"id":"gosha","x":250,"pose":"armUp","face":"shocked","s":0.86}],"zoom":[1,1.06]}]},
+  {"say":"Вы в Бразилию? Быстрее, посадка заканчивается!","shots":[
+    {"bg":"airport","actors":[{"id":"clerk","x":560,"y":1300,"pose":"pointUp","face":"shocked","talk":true}],"zoom":[1.35,1.45]}]},
+  {"say":"Отказаться неловко. Она ведь так старается.","shots":[
+    {"bg":"burst","actors":[{"id":"gosha","x":540,"pose":"shrug","face":"sad"}],"zoom":[1.2,1.35]}]},
+  {"say":"И вот ты сидишь в самолёте.","sfx":[{"w":0,"n":"plane"}],"shots":[
+    {"bg":"sky","zoom":[1,1.05]},
+    {"w":3,"bg":"plane","actors":[{"id":"gosha","x":540,"y":1480,"pose":"sit","face":"bored"}],"zoom":[1.15,1.3]}]},
+  {"say":"Через четырнадцать часов ты стоишь на пляже в зимней куртке.","sfx":[{"w":3,"n":"wave"}],"shots":[
+    {"bg":"beach","actors":[{"id":"goshaCoat","x":540,"pose":"idle","face":"bored"}],"zoom":[1,1.2]}]},
+  {"say":"Вокруг пальмы, море и ни одного знакомого лица.","shots":[
+    {"bg":"beach","actors":[{"id":"goshaCoat","x":330,"pose":"shrug","face":"worried","s":0.75}],"zoom":[1.02,1.1]}]},
+  {"say":"И вдруг вдалеке кто-то радостно машет тебе рукой!","sfx":[{"w":5,"n":"ding"}],"shots":[
+    {"bg":"beach","actors":[{"id":"guard","x":560,"pose":"waveBig","face":"shocked"}],"zoom":[0.85,1.3]}]},
+  {"say":"Ну уж нет. Ты учишься на ошибках. Ты гордо отворачиваешься.","shots":[
+    {"bg":"beach","actors":[{"id":"goshaCoat","x":540,"pose":"cross","face":"smug"}],"zoom":[1.2,1.35]}]},
+  {"say":"А зря. Это был спасатель. И сзади волна.","sfx":[{"w":7,"n":"splash"}],"hush":true,"gap":0.7,"shots":[
+    {"bg":"beach","actors":[{"id":"guard","x":540,"pose":"waveBig","face":"shocked","talk":true}],"zoom":[1.4,1.5]},
+    {"w":5,"bg":"beach","actors":[{"id":"goshaCoat","x":540,"pose":"cross","face":"shocked"}],"tsunami":true,"shake":14,"zoom":[1,1.05]}]},
+  {"say":"Мокрый до нитки, ты поднимаешь руку, чтобы вытереть лицо.","shots":[
+    {"bg":"beach","actors":[{"id":"goshaCoat","x":540,"pose":"armUp","face":"bored","wet":true}],"zoom":[1.15,1.3]}]},
+  {"say":"И рядом останавливается такси.","sfx":[{"w":2,"n":"brake"}],"gap":0.3,"shots":[
+    {"bg":"beach","actors":[{"id":"goshaCoat","x":230,"pose":"armUp","face":"shocked","wet":true,"s":0.8}],"taxi":{"from":1700,"to":690,"w":1},"zoom":[1,1.03]}]},
+  {"say":"Куда едем?","v":"driver","sfx":[{"w":1,"n":"fanfare"}],"gap":0.4,"shots":[{"bg":"cabin","beach":true,"actors":[{"id":"driver","x":560,"y":1500,"pose":"wheel","face":"laugh","talk":true}],"zoom":[1.25,1.4]}]},
+  {"say":"А тебе случалось помахать не тому человеку? Расскажи!","gap":0.5,"shots":[
+    {"bg":"burst","actors":[{"id":"goshaCoat","x":540,"pose":"point","face":"nervous","wet":true}],"zoom":[1.15,1.3]}]}
+ ]
+}

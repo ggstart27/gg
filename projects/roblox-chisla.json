@@ -1,0 +1,79 @@
+{
+ "id": "roblox-chisla", "template": "roblox", "music": "fun",
+ "title": "В этом городе у каждого над головой число… а у меня НОЛЬ 😳",
+ "voices": { "narrator": {"name":"dmitri","speed":0.9,"pitch":1.04}, "man": {"name":"denis","speed":0.96}, "old": {"name":"denis","speed":0.92,"pitch":0.94} },
+ "cast": {
+  "tim":  {"skin":"#ffcf9c","shirt":"#ffb400","pants":"#2b59c3","hair":"#5b3416","cap":"#e23b3b","letter":"Т"},
+  "baker":{"skin":"#f2b98a","shirt":"#ffffff","pants":"#7b5a43","hair":"#3a2415","chef":true},
+  "post": {"skin":"#e0a272","shirt":"#2f6fde","pants":"#1c2f55","hair":"#1d1a1a","cap":"#2f6fde","bag":"#8a5a2b"},
+  "mayor":{"skin":"#ffd2ad","shirt":"#2a2440","pants":"#2a2440","hair":"#8d8d95","tophat":"#1b1730","tie":"#d62c4b","wide":1.18},
+  "old":  {"skin":"#f0c9a6","shirt":"#7d8f6a","pants":"#5a5148","hair":"#f2f2f2","beard":"#f2f2f2"},
+  "gran": {"skin":"#f3c6a5","shirt":"#a55bb8","pants":"#6a3d7a","hair":"#dcdce4","bun":true},
+  "girl": {"skin":"#c98a5b","shirt":"#ff6fa5","pants":"#40336b","hair":"#2a1712","bun":true},
+  "kid":  {"skin":"#ffd9b0","shirt":"#35b36b","pants":"#4a4a55","hair":"#c8641e"}
+ },
+ "lines": [
+  {"say":"В этом городе у каждого над головой горит число.","shots":[
+    {"cam":{"pos":[1,6,20],"look":[0,5.6,0],"fov":50},"hide":["old","gran","kid"],"set":{"tim":{"at":[0,3],"num":0,"face":"neutral"},"baker":{"at":[-4,0],"num":40,"pose":"wave","face":"smile"},"post":{"at":[4,0],"num":200,"pose":"walk"},"mayor":{"at":[1.6,-3.5],"num":999999,"face":"smug"},"girl":{"at":[-7,-3],"num":87}}}]},
+  {"say":"У пекаря сорок. У почтальона двести. А у мэра почти миллион!","sfx":[{"w":2,"n":"ding"},{"w":5,"n":"ding"},{"w":10,"n":"fanfare"}],"shots":[
+    {"cam":{"c":"mid","on":"baker"},"set":{"baker":{"at":[-11,-6],"face":"grin","pose":"wave"}}},
+    {"w":3,"cam":{"c":"mid","on":"post","ry":0.4},"set":{"post":{"at":[3,-4],"face":"smile","pose":"walk"}}},
+    {"w":6,"cam":{"c":"low","on":"mayor"},"set":{"mayor":{"at":[0,-8],"face":"smug","pose":"hips"}}}]},
+  {"say":"И только у меня ноль.","sfx":[{"w":4,"n":"sad"}],"gap":0.35,"shots":[
+    {"cam":{"c":"close","on":"tim"},"set":{"tim":{"at":[0,3],"face":"worried","pose":"idle"}}}]},
+  {"say":"Меня зовут Тим, и надо мной смеётся весь город.","shots":[
+    {"cam":{"c":"mid","on":"tim","ry":-0.35},"set":{"tim":{"pose":"wave","face":"smile"}}},
+    {"w":3,"cam":{"pos":[0,5,17],"look":[0,4.8,0],"fov":48},"set":{"tim":{"pose":"sad","face":"sad","at":[0,4]},"baker":{"at":[-3.4,0],"rot":0.4,"face":"laugh","pose":"point"},"girl":{"at":[3.4,0],"rot":-0.4,"face":"laugh","pose":"cheer"},"post":{"at":[0.4,-3],"face":"laugh","pose":"cheer"}}}]},
+  {"say":"Эй, нолик!","v":"man","gap":0.25,"shots":[{"cam":{"c":"close","on":"baker"},"set":{"baker":{"talk":true,"face":"laugh","pose":"point"}}}]},
+  {"say":"Никто не знает, что значат эти числа. Но все уверены: чем больше, тем ты круче.","shots":[
+    {"cam":{"pos":[-2,10,17],"look":[0,5,-3],"fov":50},"set":{"baker":{"talk":false,"face":"neutral","pose":"shrug"},"girl":{"face":"neutral","pose":"shrug"},"post":{"pose":"shrug","face":"neutral"}}},
+    {"w":7,"cam":{"c":"low","on":"mayor","ry":0.3},"set":{"mayor":{"at":[0,-7],"pose":"hips","face":"smug"},"post":{"at":[20,-20]}}}]},
+  {"say":"С большим числом пускают без очереди. А мне даже булочку не продают!","sfx":[{"w":9,"n":"boing"}],"shots":[
+    {"cam":{"pos":[-6,6,9],"look":[-10,4.6,-5],"fov":52},"set":{"baker":{"at":[-11,-7],"rot":0.2,"face":"grin","pose":"wave"},"mayor":{"at":[-6.2,-3],"to":[-8.6,-5],"rot":-1.1,"pose":"walk"},"girl":{"at":[-12.6,-3.5],"rot":2.9,"pose":"idle"},"tim":{"at":[-14.5,-1.5],"rot":2.8}}},
+    {"w":6,"cam":{"c":"two","on":["baker","tim"]},"set":{"mayor":{"at":[20,-20]},"girl":{"at":[20,-20]},"tim":{"at":[-9.2,-4.6],"rot":-0.5,"face":"sad","pose":"sad"},"baker":{"at":[-12,-5.4],"rot":0.7,"face":"angry","pose":"stop"}}}]},
+  {"say":"И я решил: сегодня заработаю хотя бы единицу.","sfx":[{"w":6,"n":"ding"}],"shots":[
+    {"cam":{"c":"low","on":"tim","ry":0.25},"set":{"tim":{"at":[2,2],"rot":0,"face":"angry","pose":"hips"}}}]},
+  {"say":"Сначала помог бабушке донести тяжёлые сумки. Смотрю наверх: ноль.","sfx":[{"w":8,"n":"sad"}],"shots":[
+    {"cam":{"pos":[1,5,15],"look":[1,4.4,0],"fov":50},"set":{"tim":{"at":[-1.6,0],"to":[1.2,0],"rot":1.1,"pose":"carry","face":"smile"},"gran":{"show":true,"num":3,"at":[1.4,-1],"to":[4,-1],"rot":1.1,"pose":"walk","face":"smile"}}},
+    {"w":6,"cam":{"c":"close","on":"tim"},"set":{"tim":{"at":[1,0],"rot":0,"to":null,"pose":"idle","face":"up"},"gran":{"at":[20,-20]}}}]},
+  {"say":"Потом снял котёнка с дерева. Опять ноль!","sfx":[{"w":2,"n":"meow"},{"w":6,"n":"sad"}],"shots":[
+    {"cam":{"pos":[7,5.5,10],"look":[8.6,5.6,-3],"fov":50},"cat":"tree","set":{"tim":{"at":[7.2,-1.6],"rot":2.6,"pose":"reach","face":"up"}}},
+    {"w":5,"cam":{"c":"close","on":"tim"},"cat":"tim","set":{"tim":{"at":[7,-1],"rot":0,"pose":"hold","face":"bored"}}}]},
+  {"say":"Потом отдал свой зонт незнакомой девочке. Ноль. Зато я промок!","sfx":[{"w":0,"n":"rain"},{"w":6,"n":"sad"}],"shots":[
+    {"cam":{"pos":[0,5.4,18],"look":[0,5,0],"fov":48},"fx":"rain","umbrella":"girl","set":{"tim":{"at":[-1.9,0],"rot":0.6,"pose":"point","face":"smile"},"girl":{"at":[1.9,0],"rot":-0.5,"pose":"holdup","face":"grin"}}},
+    {"w":6,"cam":{"c":"close","on":"tim"},"fx":"rain","set":{"tim":{"at":[0,0],"rot":0,"pose":"sad","face":"bored"},"girl":{"at":[20,-20]}}}]},
+  {"say":"И тут я заметил кое-что странное.","shots":[
+    {"cam":{"c":"face","on":"tim"},"set":{"tim":{"at":[-4,3],"rot":0.2,"face":"suspicious","pose":"idle"}}}]},
+  {"say":"Посреди площади упал старик.","sfx":[{"w":2,"n":"whoosh"},{"w":3,"n":"thump"}],"gap":0.3,"shots":[
+    {"cam":{"pos":[0,6,14],"look":[0,2.6,0],"fov":50},"shake":3,"set":{"old":{"show":true,"at":[0,0],"pose":"fall","fallw":2,"face":"shocked"},"tim":{"at":[-9,2]}}}]},
+  {"say":"Пекарь отвернулся. Щёлк! Сорок один.","sfx":[{"w":2,"n":"click"}],"shots":[
+    {"cam":{"c":"mid","on":"baker","ry":0.2},"set":{"old":{"pose":"lie","face":"sad"},"baker":{"at":[-3.4,-3],"rot":-0.7,"face":"bored","pose":"cross","num":40,"numTo":{"v":41,"w":2}}}}]},
+  {"say":"Почтальон прошёл мимо. Щёлк! Двести один.","sfx":[{"w":3,"n":"click"}],"shots":[
+    {"cam":{"pos":[1.5,5,14],"look":[1.5,4.6,-1],"fov":46},"set":{"post":{"at":[-1,-3],"to":[4,-3],"rot":1.2,"pose":"walk","face":"bored","num":200,"numTo":{"v":201,"w":3}}}}]},
+  {"say":"А мэр просто перешагнул через него. И его число стало ровно миллион!","sfx":[{"w":10,"n":"click"},{"w":10,"n":"fanfare"}],"shots":[
+    {"cam":{"pos":[2,4.4,14],"look":[0,4,0],"fov":50},"set":{"post":{"at":[20,-20]},"baker":{"at":[-20,-20]},"mayor":{"at":[-1,1.6],"to":[2.4,-1.6],"rot":2.0,"pose":"step","face":"smug"}}},
+    {"w":6,"cam":{"c":"low","on":"mayor"},"set":{"mayor":{"at":[3,-1],"to":null,"rot":0,"pose":"cheer","face":"laugh","numTo":{"v":1000000,"w":10}}}}]},
+  {"say":"Весь город захлопал.","sfx":[{"w":1,"n":"applause"}],"shots":[
+    {"cam":{"pos":[0,8,18],"look":[0,4.6,-2],"fov":50},"fx":"confetti","set":{"mayor":{"at":[0,-1],"num":1000000,"numTo":null},"baker":{"at":[-4,-4],"rot":0.3,"pose":"clap","face":"grin","num":41,"numTo":null},"post":{"at":[4,-4],"rot":-0.3,"pose":"clap","face":"grin","num":201,"numTo":null},"girl":{"at":[-1.8,-5.5],"pose":"clap","face":"smile"},"gran":{"at":[1.9,-5.5],"pose":"clap","face":"smile"},"old":{"at":[20,-20]}}}]},
+  {"say":"А я подбежал и помог старику встать.","shots":[
+    {"cam":{"pos":[-1,4.6,13],"look":[-0.4,3.4,0],"fov":50},"set":{"mayor":{"at":[20,-20]},"baker":{"at":[-20,-20]},"post":{"at":[20,-20]},"girl":{"at":[20,-20]},"gran":{"at":[20,-20]},"old":{"at":[0.6,0],"pose":"lie","face":"sad"},"tim":{"at":[-7,1],"to":[-2.2,0.6],"rot":1.3,"pose":"run","face":"worried"}}},
+    {"w":4,"cam":{"c":"two","on":["tim","old"]},"set":{"tim":{"at":[-1.7,0],"to":null,"rot":0.7,"pose":"point","face":"smile"},"old":{"at":[1.6,0],"rot":-0.6,"pose":"idle","face":"smile","num":0}}}]},
+  {"say":"Он посмотрел на мой ноль и заплакал.","hush":true,"gap":0.35,"shots":[
+    {"cam":{"c":"close","on":"old"},"set":{"old":{"rot":-0.3,"face":"cry","pose":"idle"}}}]},
+  {"say":"Это я придумал эти числа, сынок.","v":"old","hush":true,"shots":[
+    {"cam":{"c":"two","on":["tim","old"]},"set":{"old":{"talk":true,"face":"worried","rot":-0.6},"tim":{"face":"shocked","pose":"idle"}}}]},
+  {"say":"Они считают, сколько раз ты прошёл мимо чужой беды.","v":"old","hush":true,"gap":0.5,"sfx":[{"w":5,"n":"boom"}],"shots":[
+    {"cam":{"c":"face","on":"old"},"set":{"old":{"rot":0,"face":"angry"}}},
+    {"w":5,"cam":{"pos":[0,10,18],"look":[0,5,-2],"fov":50},"set":{"old":{"talk":false,"at":[2,3],"rot":0},"tim":{"at":[-1,3],"rot":0},"mayor":{"at":[0,-3],"pose":"idle","face":"shocked"},"baker":{"at":[-4.4,-2],"rot":0,"pose":"idle","face":"shocked"},"post":{"at":[4.4,-2],"rot":0,"pose":"idle","face":"shocked"},"girl":{"at":[-3,-6],"pose":"idle","face":"shocked"},"gran":{"at":[3,-6],"pose":"idle","face":"shocked"}}}]},
+  {"say":"На площади стало очень тихо. Мэр попытался закрыть своё число руками.","hush":true,"gap":0.3,"shots":[
+    {"cam":{"pos":[0,5.4,13],"look":[0,5.4,-3],"fov":48},"set":{"tim":{"at":[-20,-20]},"old":{"at":[20,-20]}}},
+    {"w":5,"cam":{"c":"close","on":"mayor"},"set":{"mayor":{"pose":"cover","face":"nervous"},"girl":{"at":[20,-20]},"gran":{"at":[20,-20]}}}]},
+  {"say":"А на следующее утро пекарь вынес старику горячий хлеб. Щёлк! Снова сорок.","sfx":[{"w":9,"n":"click"},{"w":11,"n":"ding"}],"shots":[
+    {"cam":{"c":"two","on":["baker","old"]},"bread":"baker","set":{"mayor":{"at":[20,-20]},"post":{"at":[20,-20]},"baker":{"at":[-11.6,-6],"rot":0.6,"pose":"hold","face":"smile","num":41,"numTo":{"v":40,"w":9}},"old":{"at":[-8.2,-6],"rot":-0.6,"pose":"idle","face":"smile"}}},
+    {"w":9,"cam":{"c":"close","on":"baker"},"bread":"baker","set":{"baker":{"rot":0.1,"face":"up"}}}]},
+  {"say":"Теперь в нашем городе все мечтают о нуле.","sfx":[{"w":7,"n":"fanfare"}],"shots":[
+    {"cam":{"pos":[0,8,18],"look":[0,4.8,-1],"fov":50},"fx":"confetti","set":{"tim":{"at":[0,2],"pose":"cheer","face":"laugh","rot":0},"old":{"at":[-2.8,0.6],"rot":0.2,"pose":"cheer","face":"smile"},"baker":{"at":[2.8,0.6],"rot":-0.2,"pose":"wave","face":"grin","num":12,"numTo":null},"gran":{"at":[-4,-4],"pose":"cheer","face":"grin","num":0},"girl":{"at":[4,-4],"pose":"cheer","face":"grin","num":5},"mayor":{"at":[0,-4],"pose":"carry","face":"smile","num":999940}}}]},
+  {"say":"А какое число горело бы над тобой? Напиши честно.","sfx":[{"w":5,"n":"ding"}],"gap":0.5,"shots":[
+    {"cam":{"c":"close","on":"tim"},"set":{"tim":{"at":[0,4],"pose":"point","face":"suspicious","num":"?"}}}]}
+ ]
+}
