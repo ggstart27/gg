@@ -28,17 +28,27 @@ def fx(n):
         y = np.zeros(int(1.6 * SR))
         for i, m in enumerate((67, 72, 76, 79)): q = brass(m, 1. if i == 3 else .14); j = int(i * .09 * SR); y[j:j + len(q)] += q[:len(y) - j]
         return y * .55
+    if n == "knock":                                                   # кулак по толстой двери: глухой удар + дерево
+        x = T(.9); y = osc(82 + 70 * np.exp(-x * 60)) * dec(x, .075, .001) * 1.7 + sum(a * np.sin(2 * np.pi * f * x + i) * dec(x, d, .001) for i, (f, a, d) in enumerate(((176, .8, .06), (263, .5, .045), (411, .32, .03), (690, .2, .018))))
+        return (y + noise(.9, 250, 2600) * dec(x, .012, .0005) * .9) * 1.5
+    if n == "lock":
+        y = np.zeros(int(.4 * SR))
+        for t0, k in ((0, 1), (.085, .8)): x = T(.3); q = (sum(np.sin(2 * np.pi * f * x) * np.exp(-x / d) for f, d in ((2350, .02), (3720, .03), (5480, .014))) * .3 + noise(.3, 1500, 9000) * dec(x, .008, .0004) + osc(190 + 60 * np.exp(-x * 60)) * dec(x, .02, .001) * .8) * k; i = int(t0 * SR); y[i:i + len(q)] += q
+        return y * .8
+    if n == "creak":                                                   # петля: рывки трения через резонансы дерева
+        x = T(1.25); f = 34 + 26 * np.sin(np.pi * x / 1.25) + 7 * np.sin(2 * np.pi * 2.3 * x); ph = np.cumsum(f) / SR; y = np.where(np.diff(np.floor(ph), prepend=0) > 0, 1., 0.) * R.uniform(.5, 1, len(x)); return sum(bp(y, a * .94, a * 1.06) * g for a, g in ((560, 14), (930, 12), (1480, 9), (2300, 5))) * np.sin(np.pi * x / 1.25) ** .7 * 1.3
+    if n == "sting": x = T(2.4); return sum(np.sin(2 * np.pi * hz(m) * c * x + .02 * np.sin(2 * np.pi * 6 * x)) for m in (62, 63, 68, 74, 75) for c in (.996, 1.004)) * np.minimum(1, x / .02) * np.exp(-x / .9) * .11 + osc(34 + 60 * np.exp(-x * 9)) * dec(x, .8) * 1.3
     raise SystemExit("неизвестный эффект " + n)
 def brass(m, d): x = T(d + .15); y = sum(np.sin(2 * np.pi * hz(m) * k * x + .3 * np.sin(2 * np.pi * 5 * x)) / k for k in range(1, 9)); return bp(y, 200, 4500) * np.minimum(1, x / .02) * np.clip((d + .15 - x) / .15, 0, 1) * .4
 wet = np.zeros(N + 8 * SR); dry = np.zeros(N + 8 * SR)
 def put(b, y, t, g=1.): i = max(0, int(t * SR)); y = y[:max(0, len(b) - i)]; b[i:i + len(y)] += y * g
 at = lambda k, w: tl["lines"][k]["words"][min(w, len(tl["lines"][k]["words"]) - 1)]["s"]
 for k, l in enumerate(P["lines"]):
-    for s in l.get("sfx", []): y = fx(s["n"]); put(dry, y, at(k, s["w"]) - .02, .42); put(wet, y, at(k, s["w"]) - .02, .16)
+    for s in l.get("sfx", []): y = fx(s["n"]); q = at(k, s["w"]) - .02 + s.get("dt", 0); put(dry, y, q, .42 * s.get("g", 1)); put(wet, y, q, .16 * s.get("g", 1))
     for j, s in enumerate(l["shots"]):
         t = at(k, s.get("w", 0)) - .04
         if s.get("whip"): put(dry, fx("whoosh"), t - .2, .5)
-        elif j or k: put(dry, fx("whoosh"), t - .16, .11)
+        elif (j or k) and P["template"] != "night": put(dry, fx("whoosh"), t - .16, .11)
         if s.get("flash"): put(dry, fx("hit"), t, .3)
         if s.get("speed"): put(dry, fx("whoosh"), t - .05, .25)
 # --- музыка: каждый отрезок одного настроения играет своей аранжировкой
@@ -69,6 +79,14 @@ prog = {"bright": ((60, 64, 67), (57, 60, 64), (65, 69, 72), (67, 71, 74)), "ten
 riff = ((0, 2, 1, None, 2, None, 3, 2), (None, 1, 2, 3, None, 2, 1, 0)); gain = np.zeros(N + 8 * SR)
 for a, b, m in seg:
     if m == "off": continue
+    if m == "dread":                                                   # гул, ветер, сердцебиение и редкие ноты
+        d = b - a + 1; x = T(d); gain[int(a * SR):int(b * SR)] = 1; mput((np.sin(2 * np.pi * 36.7 * x) + .8 * np.sin(2 * np.pi * 55 * x + np.sin(2 * np.pi * .3 * x)) + .5 * np.sin(2 * np.pi * 77.8 * x) * (.5 + .5 * np.sin(2 * np.pi * .17 * x))) * np.minimum(1, x / 1.2), a, .22)
+        mput(noise(d, 220, 900) * (.35 + .65 * np.sin(2 * np.pi * .13 * x + 1) ** 2), a, .1, .3); mput(noise(d, 300, 1200) * (.35 + .65 * np.sin(2 * np.pi * .11 * x) ** 2), a, .08, -.3)
+        for i in range(int((b - a) / .92)): t = a + i * .92; mput(drum("k"), t, .55); mput(drum("k"), t + .2, .32)
+        for i, m2 in enumerate((74, 75, 74, 70, 74, 75, 81, 80, 74, 75)):
+            t = a + .5 + i * 1.38
+            if t < b - .4: mput(pluck(m2, .5), t, .2, .35 * (-1) ** i)
+        continue
     gain[int(a * SR):int(b * SR)] = 1; q = 60 / {"bright": 126, "tense": 146, "soft": 84}[m] / 2; k = 0
     while a + k * q < b:
         t = a + k * q; bar, i = divmod(k, 8); c = prog[m][bar % 4]; sc = c + (c[0] + 12,)

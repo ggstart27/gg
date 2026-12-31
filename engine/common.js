@@ -106,3 +106,14 @@ export function oneWord(proj, tl) {
     g.fillStyle = w.big ? "#ffe02e" : "#fff"; g.fillText(txt, 0, 0); g.restore();
   };
 }
+
+/** Строчными, по одному слову, как в живых Roblox-историях; слова из proj.shout жёлтые. */
+export function lowWord(proj, tl) {
+  const ws = []; tl.lines.forEach((l) => l.words.forEach((w, j) => ws.push({ ...w, end: l.words[j + 1]?.s ?? Math.min(w.e + 0.3, l.e) })));
+  return (g, t) => {
+    const w = ws.findLast((x) => x.s - 0.03 <= t); if (!w || t > w.end) return;
+    const a = t - w.s + 0.03, txt = w.t.replace(/[«».,:—!]/g, "").toLowerCase(); let f = 104; g.save(); g.font = `900 ${f}px Rubik`; const W = g.measureText(txt).width; if (W > 880) f *= 880 / W; g.font = `900 ${f}px Rubik`;
+    const k = a < 0.06 ? lerp(0.8, 1.06, a / 0.06) : a < 0.12 ? lerp(1.06, 1, (a - 0.06) / 0.06) : 1; g.translate(540, 1350); g.scale(k, k); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#050507"; g.lineWidth = f * 0.21;
+    g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 14; g.shadowOffsetY = 9; g.strokeText(txt, 0, 0); g.shadowColor = "transparent"; g.fillStyle = (proj.shout || []).includes(txt) ? "#ffe02e" : "#fff"; g.fillText(txt, 0, 0); g.restore();
+  };
+}
