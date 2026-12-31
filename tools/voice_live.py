@@ -32,8 +32,24 @@ def make(kind, text, v, ref=None):
         if best[0] > .97: break
     print(f"  {best[0]:.2f} {len(best[1]) / best[2]:.1f}с  {text[:60]}", flush=True); sf.write(f, best[1], best[2]); return best[1], best[2]
 t0 = time.time(); voices = proj["voices"]; clips = [None] * len(proj["lines"])
+def split_take(k, v):
+    """готовая запись всего текста одним дублем (Speko, свой голос): режем на строки по самым тихим местам между словами"""
+    y, sr = sf.read(ROOT / v["take"]); y = y if y.ndim == 1 else y.mean(1); h = hear(y, sr); idx = [i for i, l in enumerate(proj["lines"]) if l["v"] == k]
+    a = [(w, i) for i in idx for w in norm(l_say(i))]; b = [(norm(w[0]) or [""])[0] for w in h]; at = {}
+    for o in difflib.SequenceMatcher(None, [w for w, _ in a], b, autojunk=False).get_opcodes():
+        if o[0] == "equal": at.update({o[1] + n: h[o[3] + n] for n in range(o[2] - o[1])})
+    e = np.sqrt(np.convolve(y ** 2, np.ones(int(.02 * sr)) / int(.02 * sr), "same")); cuts = [0]
+    for n in range(1, len(a)):
+        if a[n][1] != a[n - 1][1]:
+            if n not in at or n - 1 not in at: sys.exit(f"дубль {v['take']}: не расслышал границу строк у слова «{a[n][0]}»")
+            p, q = int((at[n - 1][2] - .06) * sr), int((at[n][1] + .1) * sr); cuts.append(p + int(e[p:q].argmin()))
+    for i, p, q in zip(idx, cuts, cuts[1:] + [len(y)]): clips[i] = (y[p:q], sr)
+l_say = lambda i: proj["lines"][i]["say"]
+for k, v in voices.items():
+    if v.get("take"): split_take(k, v)
 for i, l in enumerate(proj["lines"]):                                  # отдельные реплики персонажей: сразу по описанию
     v = voices[l["v"]]
+    if clips[i] is not None: continue
     if not v.get("ref_text"): clips[i] = make("design", l.get("tts", l["say"]), v)
 refs = {k: make("design", v["ref_text"], {**v, "seed": v.get("ref_seed", 1)}) for k, v in voices.items() if v.get("ref_text")}
 prompts = {}
@@ -42,10 +58,10 @@ for i, l in enumerate(proj["lines"]):                                  # рас�
     if clips[i] is None:
         if l["v"] not in prompts: prompts[l["v"]] = model("clone").create_voice_clone_prompt(ref_audio=(refs[l["v"]][0].astype(np.float32), refs[l["v"]][1]), ref_text=v["ref_text"])
         clips[i] = make("clone", l.get("tts", l["say"]), v, prompts[l["v"]])
-def finish(y, sr, tempo, pitch):
+def finish(y, sr, tempo, pitch, shift=1):
     e = np.sqrt(np.convolve(y ** 2, np.ones(480) / 480, "same")); on = np.where(e > max(.004, e.max() * .025))[0]; y = y[max(0, on[0] - 700): on[-1] + 2600]
     n = int(.012 * sr); y[:n] *= np.linspace(0, 1, n); y[-3 * n:] *= np.linspace(1, 0, 3 * n); a, b = out / "_a.wav", out / "_b.wav"; sf.write(a, y, sr)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-af", f"rubberband=tempo={tempo}:pitch={pitch}:formant=preserved:transients=crisp,highpass=f=70,aresample={SR}", b], check=True, stdin=subprocess.DEVNULL); y, _ = sf.read(b)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-af", f"asetrate={int(sr * shift)},aresample={SR},rubberband=tempo={tempo / shift}:pitch={pitch}:formant=preserved:transients=crisp,highpass=f=70,aresample={SR}", b], check=True, stdin=subprocess.DEVNULL); y, _ = sf.read(b)
     # длинные паузы внутри реплики ужимаем до 0.22 с
     n = 480; q = np.sqrt(np.mean(y[: len(y) // n * n].reshape(-1, n) ** 2, 1)) < .008; keep = np.ones(len(y), bool); s = None
     for i, z in enumerate(list(q) + [False]):
@@ -56,7 +72,7 @@ def finish(y, sr, tempo, pitch):
     y = y[keep]; return y / np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) * .12
 t = .1; track = [np.zeros(int(t * SR))]; lines = []
 for l, (y, sr) in zip(proj["lines"], clips):
-    v = voices[l["v"]]; y = finish(y, sr, l.get("tempo", v.get("tempo", 1)), v.get("pitch", 1)) * l.get("vol", 1); ws = [w for w in l["say"].split() if re.search(r"\w", w)]; h = hear(y / max(1, l.get("vol", 1)), SR); D = len(y) / SR
+    v = voices[l["v"]]; y = finish(y, sr, l.get("tempo", v.get("tempo", 1)), v.get("pitch", 1), v.get("shift", 1)) * l.get("vol", 1); ws = [w for w in l["say"].split() if re.search(r"\w", w)]; h = hear(y / max(1, l.get("vol", 1)), SR); D = len(y) / SR
     a, b = [norm(w)[0] if norm(w) else "" for w in ws], [norm(w[0])[0] if norm(w[0]) else "" for w in h]; T = [None] * len(ws)
     for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if o[0] == "equal" or (o[0] == "replace" and o[2] - o[1] == o[4] - o[3]):

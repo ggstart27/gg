@@ -37,3 +37,8 @@
 three.js (MIT), Qwen3-TTS (Apache-2.0), Whisper turbo через faster-whisper (MIT), Piper и голоса dmitri/denis (данные голосов CC0), Whisper через sherpa-onnx, шрифт Rubik (OFL), ffmpeg. Музыка и звуки синтезируются в `tools/mix.py`, чужих треков нет. Персонажи свои; логотипы Roblox не используются.
 
 Ритм, склейки и подача шаблона `blocks` — по открытым разборам формата: [roblox-reels-skill](https://github.com/playlikemen/roblox-reels-skill) и [roblox-in-this-town](https://github.com/laSenu/roblox-in-this-town) (оба MIT). Код, модели и сюжет свои.
+
+### Готовый дубль вместо синтеза
+Озвучку из любого сервиса или свою запись можно положить одним файлом: в `voices` укажите `"take": "projects/voice/имя.wav"`.
+Файл сам режется на строки, субтитры и кадры встают по словам. `shift` поднимает тон вместе с тембром (1.28 = взрослый голос звучит подростком), `tempo` задаёт итоговую скорость.
+Пример: `projects/tri-stuka.json` (Speko, `inworld-tts-2`, голос Dmitry).
