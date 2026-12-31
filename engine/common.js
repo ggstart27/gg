@@ -92,3 +92,17 @@ export function makeCaptions(tl) {
     g.restore();
   };
 }
+
+/** По одному слову, белое с чёрной обводкой; ключевое слово (shout) крупное, жёлтое, со встряской. */
+export function oneWord(proj, tl) {
+  const ws = []; tl.lines.forEach((l, i) => l.words.forEach((w, j) => { const next = l.words[j + 1]; ws.push({ ...w, big: (proj.shout || []).includes(w.t.toLowerCase().replace(/[^а-яё]/g, "")) && proj.lines[i].v === "n", end: next ? next.s : Math.min(w.e + 0.35, l.e) }); }));
+  return (g, t) => {
+    const w = ws.findLast((x) => x.s - 0.03 <= t); if (!w || t > w.end) return;
+    const a = t - w.s + 0.03, txt = w.t.replace(/[«».,:—]/g, "").toUpperCase(); if (!txt) return;
+    let f = w.big ? 210 : 122; g.save(); g.font = `900 ${f}px Rubik`; const W = g.measureText(txt).width, M = w.big ? 960 : 860; if (W > M) f *= M / W; g.font = `900 ${f}px Rubik`;
+    const k = a < 0.07 ? lerp(w.big ? 0.4 : 0.72, w.big ? 1.18 : 1.06, a / 0.07) : a < 0.14 ? lerp(w.big ? 1.18 : 1.06, 1, (a - 0.07) / 0.07) : 1;
+    g.translate(540, w.big ? 1390 : 1345); if (w.big) g.rotate(-0.07 + Math.sin(t * 50) * 0.02 * Math.exp(-a * 6)); g.scale(k, k);
+    g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#0d0b12"; g.lineWidth = f * 0.2; g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 16; g.shadowOffsetY = 8; g.strokeText(txt, 0, 0); g.shadowColor = "transparent";
+    g.fillStyle = w.big ? "#ffe02e" : "#fff"; g.fillText(txt, 0, 0); g.restore();
+  };
+}
