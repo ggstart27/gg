@@ -63,7 +63,29 @@ const FC = {
   gulp: { m: "small", br: -1.2, e: 1.2, sweat: 1 }, blank: { m: "flat", e: 1 }, sleepy: { m: "small", lid: 1 }, determined: { m: "flat", br: 1.1 }, sadf: { m: "frown", br: -1.2 }, grin: { m: "smile", br: -0.6, e: 1.1 }, stare: { m: "teeth", br: 0.9, e: 1.35, small: 1, sweat: 1 }, meh: { m: "flat", lid: 1, br: 0.4 }, awake: { m: "small", e: 1.15 }, asleep: { m: "small", shut: 1 },
 };
 const faces = {};
+// Макс: холодный прищур, тонкие линии, одна бровь выше, скулы. Отдельное лицо, узнаваемое в любой эмоции
+function chadFace(g, e, talk, blink) {
+  const p = FC[e] || FC.calm, I = "#0e0b0c", Y = 262, fear = p.small || p.m === "teeth", wide = fear || (p.e || 1) > 1.12, sad = p.br < 0 && !fear, L = (w, ...q) => { g.lineWidth = w; g.beginPath(); g.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 4) g.quadraticCurveTo(q[i], q[i + 1], q[i + 2], q[i + 3]); g.stroke(); };
+  g.translate(256, 320); g.scale(1.2, 1.2); g.translate(-256, -318); g.lineCap = g.lineJoin = "round"; g.fillStyle = g.strokeStyle = I;
+  for (const s of [-1, 1]) {
+    const x = 256 + s * 66, X = (d) => x + s * d, h = fear ? 21 : wide ? 15 : 10; // d > 0 к виску
+    if (blink || p.shut) L(7, X(-30), Y + 6, x, Y + 12, X(32), Y + 2);
+    else {
+      g.save(); g.beginPath(); g.moveTo(X(-31), Y + 5); g.quadraticCurveTo(X(-4), Y - h, X(35), Y - 5); g.quadraticCurveTo(X(12), Y + h + 4, X(-31), Y + 5); g.closePath(); g.fillStyle = "#f4f1ee"; g.fill(); g.clip(); g.fillStyle = "#3b3f4a"; g.beginPath(); g.arc(X(-1), Y - (fear ? 0 : 1), fear ? 9 : 12, 0, 7); g.fill(); g.fillStyle = I; g.beginPath(); g.arc(X(-1), Y - 1, fear ? 5 : 7, 0, 7); g.fill(); g.fillStyle = "#fff"; g.fillRect(x + 2, Y - 6, 4, 4); g.restore();
+      L(8, X(-33), Y + 6, X(-4), Y - h - 2, X(40), Y - 8); L(3.5, X(-18), Y + 8, X(10), Y + h * 0.7 + 6, X(30), Y + 1); g.globalAlpha = 0.5; L(3, X(-24), Y - h - 4, X(0), Y - h - 13, X(32), Y - h - 9); g.globalAlpha = 1;
+    }
+    const up = (fear ? -50 : wide ? -42 : -33) + (s > 0 && !sad && !fear ? -11 : 0), t = sad || fear ? -9 : 9; g.fillStyle = I; g.beginPath(); g.moveTo(X(-36), Y + up + t + 7); g.lineTo(X(-35), Y + up + t - 7); g.quadraticCurveTo(X(12), Y + up - t - 9, X(50), Y + up - t + 5); g.quadraticCurveTo(X(10), Y + up - t + 5, X(-36), Y + up + t + 7); g.fill();
+    g.globalAlpha = 0.75; L(4, X(44), 318, X(40), 344, X(20), 366); g.globalAlpha = 1;
+  }
+  g.globalAlpha = 0.7; L(4, 258, 292, 268, 308, 252, 311); L(4, 240, 384, 256, 389, 272, 384); g.globalAlpha = 1; const y = 352;
+  if (talk) { g.fillStyle = "#4a1216"; g.lineWidth = 6; g.beginPath(); g.moveTo(222, y - 2); g.quadraticCurveTo(258, y - 7, 294, y - 6); g.quadraticCurveTo(282, y + 8 + talk * 20, 254, y + 8 + talk * 20); g.quadraticCurveTo(228, y + 6 + talk * 12, 222, y - 2); g.fill(); g.save(); g.clip(); g.fillStyle = "#f4f1ee"; g.fillRect(210, y - 12, 100, 13); g.restore(); g.stroke(); }
+  else if (e === "grin") { g.fillStyle = "#f4f1ee"; g.lineWidth = 6; g.beginPath(); g.moveTo(216, y - 3); g.quadraticCurveTo(262, y + 4, 304, y - 14); g.quadraticCurveTo(292, y + 17, 252, y + 16); g.quadraticCurveTo(222, y + 13, 216, y - 3); g.fill(); g.stroke(); L(5, 308, y - 20, 312, y - 14, 309, y - 7); }
+  else if (fear) { g.fillStyle = "#f4f1ee"; g.lineWidth = 6; g.beginPath(); g.roundRect(222, y - 9, 68, 22, 9); g.fill(); g.stroke(); L(4, 224, y + 2, 256, y + 1, 288, y + 2); }
+  else if (sad) L(6, 224, y + 6, 256, y - 8, 288, y + 6);
+  else L(6, 218, y, 262, y + 4, 300, y - 8);
+}
 const faceTex = (e, talk, blink, lash) => (faces[[e, talk, blink, lash]] ??= tex(512, 512, (g) => {
+  if (lash === "chad") return chadFace(g, e, talk, blink);
   const p = FC[e] || FC.calm, I = "#120d0b", Y = 238; g.lineCap = g.lineJoin = "round"; g.fillStyle = g.strokeStyle = I;
   for (const s of [-1, 1]) {
     const x = 256 + s * 74, k = p.e || 1;
@@ -89,6 +111,7 @@ const faceTex = (e, talk, blink, lash) => (faces[[e, talk, blink, lash]] ??= tex
 }));
 
 /* ---------- волосы: изогнутые сужающиеся пряди ---------- */
+const matteHair = (c) => (mats["mh" + c] ??= std({ roughness: 0.95, envMapIntensity: 0.45, flatShading: true, map: tex(128, 128, (g) => { g.fillStyle = c; g.fillRect(0, 0, 128, 128); for (let i = 0; i < 60; i++) { g.strokeStyle = i % 3 ? "rgba(0,0,0,.35)" : "rgba(150,155,175,.16)"; g.lineWidth = 1 + rnd() * 2; const x = rnd() * 128; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + rnd() * 8 - 4, 128); g.stroke(); } }) }));
 const hairMat = (c) => (mats["h" + c] ??= std({ roughness: 0.55, map: tex(256, 256, (g) => { g.fillStyle = c; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 170; i++) { const x = rnd() * 256, k = rnd(); g.strokeStyle = k > 0.6 ? shade(c, 1.06 + rnd() * 0.14) : shade(c, 0.45 + rnd() * 0.4); g.globalAlpha = 0.42; g.lineWidth = 1 + rnd() * 3; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + rnd() * 14 - 7, 90, x + rnd() * 14 - 7, 170, x, 256); g.stroke(); } }) }));
 function lock(a, b, c, w, th) { // a корень, b изгиб, c кончик
   const N = 9, M = 7, pos = [], uv = [], ix = [], cv = new THREE.QuadraticBezierCurve3(a, b, c), O = V(0, 0.55, 0);
@@ -105,6 +128,16 @@ function hair(style) {
   const ring = (n, y0, len, r0, r1, w, flare, skip) => { for (let i = 0; i < n; i++) { const a = (i / n) * PI * 2 + (rnd() - 0.5) * 0.25, f = C(a), l = skip ? skip(f, a) : 1; if (l <= 0) continue; const R = HR + r1 + rnd() * 0.07; L.push(lock(V(S(a) * r0, y0 + rnd() * 0.06, C(a) * r0 - 0.03), V(S(a) * (R + 0.06), y0 + 0.02 - len * l * 0.2, C(a) * (R + 0.06) - 0.02), V(S(a + (rnd() - 0.5) * 0.3) * (R + flare), y0 - len * l * (0.85 + rnd() * 0.3), C(a) * (R + flare) - 0.02), w * (0.85 + rnd() * 0.4), 0.075)); } };
   if (style === "mop") { // лохматая копна с пробором
     ring(23, HH - 0.02, 0.95, 0.3, 0.12, 0.2, 0.14, (f) => (f > 0.72 ? 0.42 : f > 0.3 ? 0.78 : 1)); ring(14, HH + 0.1, 0.62, 0.16, 0.14, 0.2, 0.22, (f) => (f > 0.7 ? 0.45 : 1)); ring(9, HH + 0.17, 0.36, 0.05, 0.02, 0.18, 0.12);
+  }
+  if (style === "messy") { // пушистая копна: слои мелких рваных прядей, чёлка падает на глаза
+    L.length = 0; const c0 = new THREE.SphereGeometry(1, 24, 16, 0, PI * 2, 0, PI * 0.56); c0.scale(0.74, 0.62, 0.76); c0.rotateX(-0.3); c0.translate(0, 0.84, -0.06); c0.deleteAttribute("normal"); c0.computeVertexNormals(); L.push(c0);
+    const N = 560; for (let i = 0; i < N; i++) {
+      const e = Math.asin(1 - (i / N) * 1.62), a = i * 2.39996 + (rnd() - 0.5) * 0.6, f = C(a), ce = Math.max(0.03, C(e)), se = S(e), x = S(a) * ce, z = f * ce; // равномерно по шару: макушка, бока, затылок
+      if (f > 0.5 && se < 0.3) continue; if (f > 0.18 && se < -0.16) continue;
+      const side = S(a), fr = f > 0.35 && se < 0.8, top = smooth((se - 0.5) * 2.2), out = V(x, se * 0.85, z).normalize(), r0 = V(x * 0.72, 0.84 + se * 0.56, z * 0.72 - 0.05), tw = (rnd() - 0.5) * (fr ? 1.1 : 2.6), h = 0.35 + 0.75 * top;
+      const dn = V(S(a + tw) * h + side * 0.12, -Math.max(ce, 0.55 * top) + (rnd() - 0.5) * (fr ? 0.2 : 0.75), C(a + tw) * h).normalize(), l = (fr ? 0.34 + 0.1 * side : 0.27) + rnd() * 0.17, fl = fr ? 0.1 : 0.06 + rnd() * 0.2;
+      const m = r0.clone().addScaledVector(out, 0.17).addScaledVector(dn, l * 0.42), tip = r0.clone().addScaledVector(out, fl + 0.06).addScaledVector(dn, l); if (f > 0.25) { const q = Math.hypot(tip.x, tip.z + 0.02); if (q < 0.74) { tip.x *= 0.74 / q; tip.z *= 0.74 / q; } tip.y = Math.max(tip.y, (f > 0.55 ? 0.57 + (side < 0 ? 0.06 : -0.02) : 0.3) + rnd() * 0.07); } L.push(lock(r0, m, tip, 0.088 + rnd() * 0.05, 0.045));
+    }
   }
   if (style === "short") { ring(16, HH - 0.02, 0.62, 0.28, 0.09, 0.2, 0.03, (f) => (f > 0.6 ? 0.4 : 1)); ring(11, HH + 0.1, 0.4, 0.08, 0.06, 0.2, 0.06); }
   if (style === "long") {
@@ -139,6 +172,31 @@ Object.assign(POSE, {
   give: (t) => ({ ar: [-1.4 + S(t * 3) * 0.03, 0, -0.1], al: [0, 0, -0.04], h: [0.04, S(t * 2) * 0.05, 0] }),
   switch: () => ({ al: [-2.2, 0, -0.2], ar: [0.1, 0, 0.1], b: [0, 0.2, 0] }),
 });
+// белый гранж-принт: зеркальный трайбл со звездой, местами стёртый
+const tribal = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.fillStyle = g.strokeStyle = "#ecebe8"; g.lineCap = "round"; draw(g); g.globalCompositeOperation = "destination-out"; for (let i = 0; i < w * h / 70; i++) { g.globalAlpha = 0.35 + rnd() * 0.65; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, rnd() * 2.4, rnd() * 1.6, rnd() * 3, 0, 7); g.fill(); } for (let i = 0; i < 90; i++) { g.globalAlpha = 0.9; g.lineWidth = 0.8 + rnd() * 2.2; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 50 - 25, y + rnd() * 50 - 25); g.stroke(); } return c; };
+const thorn = (g, x0, y0, cx, cy, x1, y1, w) => { const a = Math.atan2(y1 - y0, x1 - x0) + PI / 2, dx = C(a) * w, dy = S(a) * w; g.beginPath(); g.moveTo(x0 - dx, y0 - dy); g.quadraticCurveTo(cx - dx, cy - dy, x1, y1); g.quadraticCurveTo(cx + dx, cy + dy, x0 + dx, y0 + dy); g.fill(); };
+const printArt = (g) => { g.translate(256, 250); for (const s of [-1, 1]) { g.save(); g.scale(s, 1); thorn(g, 20, 0, 120, -20, 218, -112, 15); thorn(g, 30, 14, 130, 30, 226, -20, 12); thorn(g, 24, 26, 120, 80, 190, 62, 12); thorn(g, 14, 30, 60, 120, 138, 138, 11); thorn(g, 8, 20, 26, 130, 62, 196, 10); thorn(g, 22, -14, 60, -80, 128, -138, 12); thorn(g, 8, -20, 14, -100, 46, -176, 10); thorn(g, 128, -44, 150, -84, 148, -128, 7); thorn(g, 140, 12, 176, 30, 206, 24, 6); thorn(g, 92, 72, 120, 110, 172, 104, 7); g.restore(); } g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * PI) / 4, r = i % 2 ? 15 : i % 4 ? 62 : 84; g.lineTo(S(a) * r, -C(a) * r); } g.closePath(); g.fill(); g.globalCompositeOperation = "destination-out"; g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * PI) / 4, r = i % 2 ? 7 : i % 4 ? 30 : 44; g.lineTo(S(a) * r, -C(a) * r); } g.closePath(); g.fill(); g.globalCompositeOperation = "source-over"; };
+const denim = (c) => tex(512, 1024, (g) => {
+  cloth(g, 512, 1024, c, 16); g.save(); g.filter = "blur(38px)"; for (const [x, y, a, b, k] of [[256, 300, 120, 240, 0.34], [256, 640, 90, 130, 0.22]]) { g.fillStyle = `rgba(235,238,244,${k})`; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); } g.restore();
+  g.save(); g.filter = "blur(5px)"; for (let i = 0; i < 30; i++) { const y = 740 + rnd() * 270, x = rnd() * 400, l = 90 + rnd() * 200; g.strokeStyle = i % 2 ? "rgba(0,0,0,.34)" : "rgba(255,255,255,.2)"; g.lineWidth = 9 + rnd() * 10; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y + 34 - rnd() * 50, x + l, y + rnd() * 20); g.stroke(); } g.restore();
+  for (let i = 0; i < 5200; i++) { g.fillStyle = i % 2 ? "rgba(0,0,0,.09)" : "rgba(255,255,255,.08)"; g.fillRect(rnd() * 512, rnd() * 1024, 1.6, 6); }
+  g.strokeStyle = "rgba(15,15,20,.6)"; g.lineWidth = 5; g.strokeRect(28, -10, 456, 1100); g.setLineDash([11, 7]); g.strokeStyle = "rgba(225,225,230,.55)"; g.lineWidth = 2.6; for (const x of [38, 474]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); } g.beginPath(); g.moveTo(300, 0); g.quadraticCurveTo(330, 150, 474, 176); g.stroke(); g.setLineDash([]);
+  for (const [x, y, w] of [[150, 520, 190], [205, 590, 130], [120, 250, 90]]) { g.fillStyle = "#15151a"; g.beginPath(); g.ellipse(x + w / 2, y, w / 2, w * 0.13, -0.05, 0, 7); g.fill(); g.strokeStyle = "rgba(238,238,240,.9)"; g.lineWidth = 2.4; for (let i = 0; i < w / 5; i++) { const q = x + i * 5 + rnd() * 3; g.beginPath(); g.moveTo(q, y - w * 0.15 - rnd() * 6); g.lineTo(q + rnd() * 8 - 4, y + w * 0.15 + rnd() * 7); if (i % 3) g.stroke(); } }
+});
+const metal = () => col("#c9ccd4", 0.24, 0.95);
+const links = (p, pts, r = 0.05) => { const cv = new THREE.CatmullRomCurve3(pts), n = Math.round(cv.getLength() / (r * 1.9)); for (let i = 0; i <= n; i++) { const o = add(p, (geos["lk" + r] ??= new THREE.TorusGeometry(r, r * 0.34, 6, 10)), metal(), 0, 0, 0), q = cv.getPoint(i / n); o.position.copy(q); o.lookAt(q.clone().add(cv.getTangent(i / n))); o.rotateY(PI / 2); o.rotateX(i % 2 ? 0.9 : -0.5); } };
+// раструб: низ шире верха, лёгкая мятость
+function baggy(w, h, d, out, k, sd) { const key = "bg" + [w, h, d, out, k, sd]; if (geos[key]) return geos[key]; const g = new RoundedBoxGeometry(w, h, d, 16, 0.12), P = g.attributes.position; for (let i = 0; i < P.count; i++) { let x = P.getX(i), y = P.getY(i), z = P.getZ(i), t = clamp(0.5 - y / h), f = smooth(t) * k; const lo = smooth((t - 0.45) * 2), wr = (0.03 * S(y * 13 + x * 2.6 + sd + S(z * 3) * 1.2) + 0.022 * S(y * 24 - z * 4 + x * 3 + sd * 2)) * (0.3 + lo * 1.7); x += (x * out > 0 ? out * f : 0) * Math.abs(x) * 2 / w + Math.sign(x) * (x * out > 0 ? wr : 0); z += (z / d) * 2 * (f * 0.85 + wr); P.setXYZ(i, x, y, z); } g.computeVertexNormals(); return (geos[key] = g); }
+function y2k(c, L) {
+  const b = c.bg, dn = std({ map: denim(L.pants), roughness: 0.95 }), tee = std({ map: tex(512, 512, (g) => cloth(g, 512, 512, L.shirt, 14)), roughness: 0.95 }), sole = "#e8e6e1", up = "#2a2a2f";
+  for (const [l, s] of [[c.ll, -1], [c.lr, 1]]) { l.clear(); add(l, baggy(1.0, 1.78, 1.02, s, 0.2, s + 2), dn, 0, -0.86, 0); box(l, 1.12, 0.17, 1.52, sole, s * 0.06, -1.9, 0.14, 0.07); box(l, 1.02, 0.3, 1.36, up, s * 0.06, -1.72, 0.13, 0.13); box(l, 0.9, 0.16, 0.42, sole, s * 0.06, -1.77, 0.66, 0.07); for (let i = 0; i < 3; i++) slab(l, 0.5, 0.035, 0.06, "#f4f4f4", s * 0.06, -1.565 - i * 0.012, 0.32 + i * 0.12); }
+  // оверсайз: длинный низ и широкие рукава до локтя
+  c.torso.visible = false; add(b, baggy(2.03, 2.34, 1.05, 0, 0.1, 5), tee, 0, 0.835, 0); { const nk = add(b, new THREE.CircleGeometry(0.4, 28, PI, PI), std({ color: L.skin, roughness: 0.75, polygonOffset: true, polygonOffsetFactor: -3 }), 0, 1.975, 0.54); nk.scale.y = 0.6; const rg = add(b, new THREE.TorusGeometry(0.415, 0.045, 8, 30, PI), "#0d0d10", 0, 1.985, 0.545); rg.rotation.z = PI; rg.scale.y = 0.64; const nt = add(b, new THREE.CircleGeometry(0.42, 28), std({ color: L.skin }), 0, 2.006, 0); nt.rotation.x = -PI / 2; } const art = new THREE.CanvasTexture(tribal(512, 512, printArt)); art.colorSpace = THREE.SRGBColorSpace; art.anisotropy = 8; const pr = add(b, new THREE.PlaneGeometry(1.86, 1.86), new THREE.MeshStandardMaterial({ map: art, transparent: true, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -3 }), 0, 0.62, 0.6); pr.castShadow = false;
+  for (const [a, s] of [[c.al, -1], [c.ar, 1]]) { a.clear(); const sl = add(a, baggy(1.03, 1.2, 1.03, s, 0.13, 7 + s), tee, 0, -0.4, 0), sk = std({ color: L.skin, roughness: 0.75 }); box(a, 0.94, 1.1, 0.94, sk, 0, -1.25, 0, 0.09); for (const y of s < 0 ? [-1.42, -1.6] : [-1.5]) { box(a, 0.985, 0.13, 0.985, "#121215", 0, y, 0, 0.04); for (let i = 0; i < 5; i++) for (const [x, z, r] of [[-0.38 + i * 0.19, 0.5, 0], [s * 0.5, -0.38 + i * 0.19, 1]]) { const o = add(a, (geos.stud ??= new THREE.ConeGeometry(0.045, 0.09, 8)), metal(), x, y, z); if (r) o.rotation.z = -s * PI / 2; else o.rotation.x = PI / 2; } } }
+  // цепочка с крестом, цепь на бедре
+  const N = []; for (let i = 0; i <= 10; i++) { const q = (i / 10) * 2 - 1; N.push(V(q * 0.5, 2.0 - 0.62 * (1 - q * q), 0.53 + 0.1 * (1 - q * q))); } links(b, N, 0.027); const x = new THREE.Group(); x.position.set(0, 1.22, 0.67); b.add(x); box(x, 0.07, 0.36, 0.05, metal(), 0, 0, 0, 0.02); box(x, 0.24, 0.07, 0.05, metal(), 0, 0.07, 0, 0.02);
+  for (const k of [0.62, 0.36]) links(b, [V(0.3, -0.3, 0.64), V(0.62, -0.3 - k, 0.74), V(1.0, -0.3 - k * 0.85, 0.5), V(1.16, -0.28, 0.1)], 0.042);
+}
 const J = ["al", "ar", "ll", "lr", "h", "b"];
 class Char {
   constructor(L) {
@@ -168,13 +226,14 @@ class Char {
     this.al = J0(b, -1.505, 1.8); this.ar = J0(b, 1.505, 1.8);
     for (const a of [this.al, this.ar]) { const s = L.short ? 0.85 : 1.5; box(a, 0.99, s, 0.99, slT, 0, 0.2 - s / 2, 0, 0.05); box(a, 0.95, 2 - s, 0.95, skin, 0, 0.2 - s - (2 - s) / 2 + 0.02, 0, 0.07); }
     const h = (this.h = J0(b, 0, 2)); add(h, headG, skin); this.fm = new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2 }); const f = new THREE.Mesh(faceG, this.fm); f.receiveShadow = true; h.add(f);
-    if (L.hair) add(h, hair(L.hs), hairMat(L.hair)); if (L.must) { for (const s of [-1, 1]) { const m = add(h, lock(V(0, 0.45, 0.66), V(s * 0.2, 0.48, 0.72), V(s * 0.42, 0.3, 0.6), 0.075, 0.06), hairMat(L.must)); m.castShadow = false; } }
+    if (L.hair) add(h, hair(L.hs), L.y2k ? matteHair(L.hair) : hairMat(L.hair)); if (L.y2k) y2k(this, L); if (L.must) { for (const s of [-1, 1]) { const m = add(h, lock(V(0, 0.45, 0.66), V(s * 0.2, 0.48, 0.72), V(s * 0.42, 0.3, 0.6), 0.075, 0.06), hairMat(L.must)); m.castShadow = false; } }
     if (L.scale) r.scale.setScalar(L.scale);
   }
   pose(n, t, k = 0) { const A = (POSE[n] || POSE.idle)(t, k); for (const j of J) { const o = j === "b" ? this.bg : this[j], a = A[j] || [0, 0, 0]; o.rotation.set(...a); } this.y = A.y || 0; }
-  face(e, talk = 0, blink = false) { this.fm.map = faceTex(e, talk, blink, !!this.L.lash); if (!this.fm.ok) { this.fm.needsUpdate = true; this.fm.ok = 1; } }
+  face(e, talk = 0, blink = false) { this.fm.map = faceTex(e, talk, blink, this.L.look || !!this.L.lash); if (!this.fm.ok) { this.fm.needsUpdate = true; this.fm.ok = 1; } }
 }
 const CAST = {
+  max: { id: 20, skin: "#ecc9aa", shirt: "#161619", kind: "tee", short: 1, pants: "#6f737c", hair: "#131216", hs: "messy", look: "chad", y2k: 1 }, // главный герой канала, Y2K
   hero: { id: 1, skin: "#f3cba4", shirt: "#2f7d6b", kind: "hoodie", stripe: "#e8dfc8", pants: "#3a4668", hair: "#8a3f1c", hs: "mop", shoes: "#d8d2c6" },
   sis: { id: 2, skin: "#f6d3b2", shirt: "#c9a3d6", kind: "dress", skirt: "#b48ac6", pants: "#6d5a80", bare: 1, slip: "#f2ecf4", hair: "#2a1c1c", hs: "long", lash: 1, scale: 0.92 },
   man: { id: 3, skin: "#e9b98e", shirt: "#8c2f35", kind: "robe", pants: "#4b4f5e", slip: "#4a6fa5", hair: "#3a2c24", hs: "short", must: "#3a2c24" },
@@ -329,6 +388,8 @@ export default function night(proj, tl, shots) {
   const night5 = () => { mode("night"); hemi.intensity = 0.75; spot(A, [4, 8.6, 10.7], [2, 0, 6], "#ffae5c", 260, 1.05, 0.8); spot(B, [-20, 8.6, 10.7], [-18, 1, 4], "#ffae5c", 260, 1.05, 0.8); pt(P1, [2.6, 6.4, 5], "#ff9d48", 26); pt(P2, [-13, 6.4, 5.4], "#ff9d48", 26); };
   const lost = (t) => { put("p1", -16.2, 0.8, 1.55, PI, "knockp", "sadf", t); put("p2", -1.6, 0.0, 6.4, PI + 0.2, "idle", "sadf", t + 1); put("p3", 1.9, 0.0, 6.9, PI - 0.2, "idle", "sadf", t + 2); put("p4", 16, 0.8, 1.55, PI, "knockp", "sadf", t + 0.8); put("w4", -32, 0.8, 1.55, PI, "knockp", "sadf", t + 0.4); put("sisb", 0, 0.8, 1.7, PI, "knockp", "sadf", t + 0.2); };
   const SC = {
+    studio(t, k, s) { mode("bed"); bed.visible = false; sc.background = (sc.userData.g ??= tex(64, 512, (g) => { const e = g.createLinearGradient(0, 0, 0, 512); e.addColorStop(0, "#3a3d47"); e.addColorStop(0.62, "#8b909c"); e.addColorStop(1, "#5c606b"); g.fillStyle = e; g.fillRect(0, 0, 64, 512); })); hemi.color.set("#dfe6ff"); hemi.groundColor.set("#55565e"); hemi.intensity = 0.62; sc.environmentIntensity = 0.3; P1.intensity = P2.intensity = 0; spot(A, [4, 8, 11], [0, 3, 0], "#fff1e0", 190, 0.6, 0.9); spot(B, [-5, 8, -6], [0, 4, 0], "#a9c0ff", 420, 0.7, 0.8); bloom.strength = 0.05; (sc.userData.f ??= slab(sc, 60, 0.1, 60, std({ color: "#6c707b", roughness: 0.6 }), 0, -0.05, 0)).visible = true; look(t, k, s.c); put("max", 0, 0, 0, s.ry || 0, s.pose || "idle", s.face || "calm", t, 0, s.talk || 0); return { dust: [0, -50, 0, 1], few: 1, v: 0.35 }; },
+    hero3(t, k, s) { mode("dawn"); dawn(); look(t, k, s.c || [0.3, 4.2, 20, 0, 3.2, 12, 42]); put(s.who || "max", s.x || 0, 0.1, 12, s.ry || 0, s.pose || "idle", s.face || "calm", t, 0, s.talk || 0); return { dust: [0, 3, 6, 5], few: 1, v: 0.15 }; },
     found(t, k) { mode("dawn"); dawn(); st.porch.door.rotation.y = 1.45; look(t, k, [2.0, 2.4, 9.6, 0, 3.6, 0.5, 42, 0.03], [1.2, 2.3, 8.0, 0, 3.5, 0.5, 41], "lin"); const c = put("hero", -0.1, 0.8, 0.35, 0, "down", "sadf", t); c.h.rotation.x = 0.3 * smooth(k * 3); pt(P1, [1, 4.5, 4.5], "#ffd9b8", 14, 12); return { dust: [0, 3, 4, 3], few: 1, v: 0.45 }; },
     sisslip(t, k) { mode("dawn"); dawn(); look(t, k, [2.5, 3.9, 6.2, 0.1, 1.3, 1.1, 38, 0.04], [1.6, 3.0, 4.9, 0.12, 1.0, 1.2, 36], "lin"); st.porch.door.rotation.y = 1.45; return { dust: [0, 2, 3, 2], few: 1, v: 0.5 }; },
     momsad(t, k) { hallS(t, 0.8, { locks: 1 }); look(t, k, [-0.2, 4.7, 11.4, 1.8, 4.0, 5, 42], [0.1, 4.7, 10.2, 1.8, 4.1, 5, 40], "lin"); put("mom", 1.7, 0, 5, 0.1, "down", "sadf", t); put("hero", -1.9, 0, 3.2, 0.7, "idle", "sadf", t + 1); return { dust: [0, 4, 6, 4], v: 0.65 }; },
@@ -402,7 +463,7 @@ export default function night(proj, tl, shots) {
   return (g, t, s) => {
     const k = clamp((t - s.s) / (s.e - s.s)); for (const c in ch) ch[c].root.visible = false; hall.locks.visible = true; hall.door.rotation.y = 0; hall.door.position.z = 0.1; slip.visible = s.scene === "slippers" || s.scene === "gone"; st.trees.forEach((g) => (g.visible = s.scene !== "row" && s.scene !== "alldoors")); slip2.visible = s.scene === "found" || s.scene === "sisslip";
     hall.red.visible = false; hall.red.position.y = 3.25; hall.red.rotation.z = 0; hall.redL.visible = true; hall.slit.visible = false; hall.ward.visible = true; hall.ward.open(0); bed.ward.open(0); it.visible = ash.visible = bill.visible = false; st.hs.forEach((h, i) => { h.door.rotation.y = 0; h.hole.material = cold[i]; }); for (const c in ch) ch[c].root.rotation.set(0, 0, 0);
-    const o = SC[s.scene](t, k, s), d = o.dust; for (let i = 0; i < dn; i++) { dp[i * 3] = d[0] + (hash(i) - 0.5) * 2 * d[3] + S(t * 0.6 + i) * 0.25; dp[i * 3 + 1] = d[1] + (hash(i + 500) - 0.5) * 2 * d[3] * 0.8 - ((t * 0.12 + hash(i + 7)) % 1) * 0.6; dp[i * 3 + 2] = d[2] + (hash(i + 900) - 0.5) * 2 * d[3]; } dg.attributes.position.needsUpdate = true; dust.material.opacity = o.few ? 0.08 : 0.35 + 0.4 * (o.puff || 0);
+    if (sc.userData.f) sc.userData.f.visible = false; const o = SC[s.scene](t, k, s), d = o.dust; for (let i = 0; i < dn; i++) { dp[i * 3] = d[0] + (hash(i) - 0.5) * 2 * d[3] + S(t * 0.6 + i) * 0.25; dp[i * 3 + 1] = d[1] + (hash(i + 500) - 0.5) * 2 * d[3] * 0.8 - ((t * 0.12 + hash(i + 7)) % 1) * 0.6; dp[i * 3 + 2] = d[2] + (hash(i + 900) - 0.5) * 2 * d[3]; } dg.attributes.position.needsUpdate = true; dust.material.opacity = o.few ? 0.08 : 0.35 + 0.4 * (o.puff || 0);
     comp.render(); g.drawImage(cv, 0, 0, W, H); g.globalAlpha = o.v; g.drawImage(vig, 0, 0, W, H); g.globalAlpha = 1;
     if (o.peep) { const e = g.createRadialGradient(540, 900, 330, 540, 900, 520); e.addColorStop(0, "rgba(0,0,0,0)"); e.addColorStop(0.8, "rgba(2,3,8,.55)"); e.addColorStop(0.96, "#000"); g.fillStyle = e; g.fillRect(0, 0, W, H); g.strokeStyle = "rgba(170,195,255,.12)"; g.lineWidth = 10; g.beginPath(); g.arc(540, 900, 492, 0, 7); g.stroke(); }
     if (o.white) { g.fillStyle = `rgba(255,244,220,${o.white})`; g.fillRect(0, 0, W, H); }
