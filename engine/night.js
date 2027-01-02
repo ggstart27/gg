@@ -251,7 +251,7 @@ const CAST = {
   na: { id: 22, skin: "#e0b088", shirt: "#3f7fbf", kind: "tee", short: 1, pants: "#3c414d", hair: "#5a3a22", hs: "short", ghost: 1 }, nb: { id: 23, skin: "#f3d0b0", shirt: "#e0a63a", kind: "hoodie", pants: "#4a3f5a", hair: "#8a4a24", hs: "long", lash: 1, scale: 0.96 },
   nc: { id: 24, skin: "#b57c52", shirt: "#4f9a5c", kind: "hoodie", pants: "#5d4a3a", hair: "#15110f", hs: "short" }, zina: { id: 25, skin: "#f1c9a6", shirt: "#a45a86", kind: "dress", skirt: "#7c4468", pants: "#6a5548", hair: "#d9d6d2", hs: "bun", scale: 0.88 },
   tall: { id: 26, skin: "#000000", shirt: "#000000", kind: "tee", pants: "#000000" },
-  max: { id: 20, skin: "#ecc9aa", shirt: "#161619", kind: "tee", short: 1, pants: "#6f737c", hair: "#131216", hs: "messy", look: "chad", y2k: 1 }, // главный герой канала, Y2K
+  max: { id: 20, skin: "#ecc9aa", shirt: "#161619", kind: "tee", short: 1, pants: "#6f737c", hair: "#131216", hs: "messy", y2k: 1 }, // главный герой канала, Y2K
   hero: { id: 1, skin: "#f3cba4", shirt: "#2f7d6b", kind: "hoodie", stripe: "#e8dfc8", pants: "#3a4668", hair: "#8a3f1c", hs: "mop", shoes: "#d8d2c6" },
   sis: { id: 2, skin: "#f6d3b2", shirt: "#c9a3d6", kind: "dress", skirt: "#b48ac6", pants: "#6d5a80", bare: 1, slip: "#f2ecf4", hair: "#2a1c1c", hs: "long", lash: 1, scale: 0.92 },
   man: { id: 3, skin: "#e9b98e", shirt: "#8c2f35", kind: "robe", pants: "#4b4f5e", slip: "#4a6fa5", hair: "#3a2c24", hs: "short", must: "#3a2c24" },
