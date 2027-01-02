@@ -117,7 +117,7 @@ g = uniform_filter1d(gain, int(.1 * SR)) * 10 ** ((-3 - 10 * act) / 20); g[N - i
 duck = P.get("duck")
 if (B / "score.wav").exists():                                         # готовый трек на весь ролик вместо собранного на месте
     q, _ = sf.read(B / "score.wav"); mus[:] = 0; mus[:min(len(q), len(mus))] = q[:len(mus)]; mus = sosfilt(butter(1, 45, "high", fs=SR, output="sos"), mus, axis=0); mus -= .38 * sosfilt(butter(1, 170, "low", fs=SR, output="sos"), mus, axis=0); e = np.sqrt(uniform_filter1d((mus ** 2).mean(1), int(1.5 * SR))); mus *= (.25 / np.maximum(e, .03) * .25) [:, None] ** .45  # выравнивание тихих мест
-    g = 10 ** ((-2 - 5 * uniform_filter1d(act, int(.12 * SR))) / 20); g[N - int(.25 * SR):N] *= np.linspace(1, 0, int(.25 * SR))
+    g = 10 ** ((P.get("mus_db", -5) - 5 * uniform_filter1d(act, int(.12 * SR))) / 20); g[N - int(.25 * SR):N] *= np.linspace(1, 0, int(.25 * SR))
 mus /= np.percentile(np.abs(mus[:N]), 99.5) + 1e-9; mix = (mus + np.stack([fftconvolve(mus[:, c], IR[:, c])[:len(mus)] for c in (0, 1)], 1) * .12)[:N] * g[:N, None] * .42
 sf.write(B / 'music.wav', mix / max(1, np.abs(mix).max()), SR); mix += (dry[:, None] + verb(wet, 1.))[:N] * .5 * (1 - .35 * act[:N, None])
 big = np.zeros(N)
